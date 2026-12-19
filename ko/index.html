@@ -231,6 +231,24 @@
       .packet { animation:none }
       .btn { transition:none }
     }
+    html:has(#preview[open]) { overflow:hidden }
+    #preview { margin:auto; padding:0; width:95vw; max-width:95vw; max-height:95dvh; border:0;
+      background:var(--paper); color:var(--ink); border-radius:14px }
+    #preview::backdrop { background:rgb(4 10 24 / .82) }
+    .preview-bar { display:flex; align-items:center; gap:5px; padding:8px; flex-wrap:wrap; font-size:14px }
+    #preview-title { margin:0 auto 0 6px; font-size:15px }
+    .preview-bar :is(a,button) { background:var(--wash); color:inherit; font:inherit; padding:0 10px;
+      min-width:38px; line-height:38px; text-align:center; cursor:pointer; border:0; border-radius:7px }
+    .preview-bar :is(a,button):hover { background:var(--tint); color:var(--blue) }
+    #preview-stage { height:calc(95vh - 54px); height:calc(95dvh - 54px); overflow:hidden;
+      background:var(--wash); touch-action:none; user-select:none; display:grid; grid-template:100% / 100%; place-items:center }
+    #preview-stage img { grid-area:1/1; width:100%; height:100%; object-fit:contain; min-height:0; min-width:0 }
+    #preview-status { grid-area:1/1; padding:12px }
+    @media (max-width:600px) {
+      #preview-title { width:100%; line-height:24px }
+      #preview-stage { height:calc(95dvh - 83px) }
+      .preview-bar a { margin-right:auto }
+    }
   </style>
   <style media="print">
     @page { size:A4; margin:14mm 16mm }
@@ -563,7 +581,7 @@
                 <a class="presentation" href="/DocSuri_Presentation.pdf" download="DocSuri_Presentation.pdf" aria-label="DocSuri Presentation PDF 다운로드">
                   <svg class="icon" aria-hidden="true"><use href="#save"/></svg>Presentation
                 </a>
-                <a class="architecture" href="https://github.com/ELSAPHABA/elsaphaba.github.io/blob/main/DocSuri_AWS_Full_Architecture.jpg" target="_blank" rel="noopener noreferrer" aria-label="DocSuri AWS Architecture">
+                <a class="architecture" href="/img/DocSuri_AWS_Full_Architecture.jpg" data-preview="DocSuri AWS Architecture" aria-haspopup="dialog" aria-label="DocSuri AWS Architecture 확대 보기">
                   <svg class="icon" aria-hidden="true"><use href="#cloud"/></svg>AWS Architecture<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
                 </a>
               </div>
@@ -813,7 +831,7 @@
             <div>
               <h3>Self-hosting</h3>
               <p>홈 서버 운영 및 하드웨어, 네트워크 관리</p>
-              <a class="server-image" href="https://github.com/ELSAPHABA/elsaphaba.github.io/blob/main/img/My_Room_Server.jpg" target="_blank" rel="noopener noreferrer" aria-label="image · 홈 서버 사진을 GitHub에서 새 탭으로 열기">
+              <a class="server-image" href="/img/My_Room_Server.jpg" data-preview="Self-hosting · 홈 서버 사진" aria-haspopup="dialog" aria-label="image · Self-hosting · 홈 서버 사진 확대 보기">
                 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m3 17 5-5 4 4 5-6 4 5"/></svg>
                 image
                 <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
@@ -1071,6 +1089,99 @@
         window.print();
       }
     });
+  </script>
+  <dialog id="preview" aria-labelledby="preview-title">
+    <div class="preview-bar">
+      <h2 id="preview-title"></h2>
+      <a target="_blank" rel="noopener noreferrer">원본 보기 ↗</a>
+      <button aria-label="축소">−</button>
+      <button aria-label="화면에 맞추기">100%</button>
+      <button aria-label="확대">+</button>
+      <button aria-label="닫기" autofocus>✕</button>
+    </div>
+    <div id="preview-stage">
+      <span id="preview-status" role="status"></span>
+      <img draggable="false" alt="">
+    </div>
+  </dialog>
+  <script>
+    (() => {
+      const dialog = document.querySelector('#preview');
+      if (!dialog.showModal) return;
+      const stage = dialog.querySelector('#preview-stage');
+      const img = stage.querySelector('img');
+      const status = stage.querySelector('span');
+      const [minus, reset, plus, close] = dialog.querySelectorAll('button');
+      const pointers = new Map();
+      let scale = 1, x = 0, y = 0;
+
+      function draw() {
+        const w = stage.clientWidth, h = stage.clientHeight;
+        const fit = Math.min(w / (img.naturalWidth || w), h / (img.naturalHeight || h));
+        const limit = (v, size) => Math.sign(v) * Math.min(Math.abs(v), Math.max(0, size / 2));
+        x = limit(x, img.naturalWidth * fit * scale - w);
+        y = limit(y, img.naturalHeight * fit * scale - h);
+        img.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + scale + ')';
+        stage.style.cursor = scale === 1 ? 'default' : pointers.size ? 'grabbing' : 'grab';
+        reset.textContent = Math.round(scale * 100) + '%';
+      }
+      function zoom(factor, cx = 0, cy = 0) {
+        const next = Math.max(1, Math.min(10, scale * factor));
+        x = cx + (x - cx) * next / scale;
+        y = cy + (y - cy) * next / scale;
+        scale = next;
+        draw();
+      }
+      minus.onclick = () => zoom(0.8);
+      plus.onclick = () => zoom(1.25);
+      const fitImage = () => zoom(0);
+      reset.onclick = fitImage;
+      close.onclick = () => dialog.close();
+      dialog.onclick = e => { if (e.target === dialog) dialog.close(); };
+      dialog.onclose = () => { pointers.clear(); img.removeAttribute('src'); };
+      img.onload = () => { status.textContent = ''; img.hidden = false; draw(); };
+      img.onerror = () => { status.textContent = '이미지를 불러오지 못했습니다. 원본 보기를 이용해 주세요.'; };
+      window.addEventListener('resize', () => { if (dialog.open) draw(); });
+      document.querySelectorAll('[data-preview]').forEach(link => {
+        link.onclick = e => {
+          if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+          e.preventDefault();
+          dialog.querySelector('h2').textContent = img.alt = link.dataset.preview;
+          dialog.querySelector('a').href = link.href;
+          status.textContent = '이미지 불러오는 중…';
+          img.hidden = true;
+          dialog.showModal();
+          fitImage();
+          img.src = link.href;
+        };
+      });
+      stage.addEventListener('wheel', e => {
+        e.preventDefault();
+        const r = stage.getBoundingClientRect();
+        zoom(Math.exp(-e.deltaY * .002), e.clientX - r.left - r.width/2, e.clientY - r.top - r.height/2);
+      }, { passive:false });
+      stage.onpointerdown = e => {
+        if (e.button || pointers.size >= 2) return;
+        stage.setPointerCapture(e.pointerId);
+        pointers.set(e.pointerId, e);
+        draw();
+      };
+      stage.onpointermove = e => {
+        const prev = pointers.get(e.pointerId);
+        if (!prev) return;
+        const other = [...pointers.values()].find(p => p !== prev);
+        pointers.set(e.pointerId, e);
+        const n = pointers.size;
+        x += (e.clientX - prev.clientX) / n;
+        y += (e.clientY - prev.clientY) / n;
+        if (!other) return draw();
+        const r = stage.getBoundingClientRect();
+        const distance = p => Math.max(1, Math.hypot(p.clientX - other.clientX, p.clientY - other.clientY));
+        zoom(distance(e) / distance(prev), (e.clientX + other.clientX - r.width)/2 - r.left,
+          (e.clientY + other.clientY - r.height)/2 - r.top);
+      };
+      stage.onlostpointercapture = e => { pointers.delete(e.pointerId); draw(); };
+    })();
   </script>
 </body>
 </html>
