@@ -141,8 +141,12 @@
     .overview li::before { content:''; position:absolute; left:1px; top:.72em; width:4px; height:4px; border-radius:50%; background:var(--blue) }
     .stack { padding-top:16px; border-top:1px solid var(--edge); display:flex; flex-wrap:wrap; gap:6px; font:600 12px/1.5 Arial,sans-serif }
     .stack li { padding:4px 8px; background:var(--wash); border-radius:4px }
-    .readme { display:inline-flex; align-items:center; align-self:start; margin-top:20px; gap:8px; font-size:13px;
+    .project-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px }
+    .project-actions .readme { margin-top:0 }
+    .readme,.presentation { display:inline-flex; align-items:center; align-self:start; margin-top:20px; gap:8px; font-size:13px;
       font-weight:600; color:var(--ink); border-radius:6px; padding:8px 12px; border:1px solid var(--edge) }
+    .presentation { margin-top:0; color:var(--blue); background:var(--tint); border-color:transparent }
+    .presentation:hover { border-color:currentColor }
     .readme:hover { color:var(--blue); background:var(--tint) }
     .readme .icon:last-child { width:14px; height:14px }
     .interest-list { gap:26px 50px }
@@ -249,7 +253,7 @@
     .record+.record { margin-top:2mm }
     .split { display:grid; grid-template-columns:44% 1fr; gap:3% }
     .language-certs { margin:1mm 0 0; font-size:8pt }
-    .filters:not([hidden]),.overview,.stack,.readme,.interest-list p,.project h4 span,.group-head small { display:none }
+    .filters:not([hidden]),.overview,.stack,.readme,.project-actions,.interest-list p,.project h4 span,.group-head small { display:none }
     .project-group,.project-group[hidden] { display:grid; margin:0!important }
     .group-head { margin:0 }
     .project-list,.interest-list { display:flex; flex-wrap:wrap }
@@ -286,15 +290,9 @@
     <symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></symbol>
     <symbol id="bolt" viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-12h-7z"/></symbol>
     <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 2 5v14q5-1.5 10 1 5-2.5 10-1V5q-6-1.5-10 1v14"/></symbol>
-    <!-- Playwright logo, Microsoft. https://github.com/microsoft/playwright/blob/main/packages/web/src/assets/playwright-logo.svg -->
-    <symbol id="masks" viewBox="0 0 400 400" stroke="none" fill="none">
-      <path d="M136.444 221.556C123.558 225.213 115.104 231.625 109.535 238.032C114.869 233.364 122.014 229.08 131.652 226.348C141.51 223.554 149.92 223.574 156.869 224.915V219.481C150.941 218.939 144.145 219.371 136.444 221.556ZM108.946 175.876L61.0895 188.484C61.0895 188.484 61.9617 189.716 63.5767 191.36L104.153 180.668C104.153 180.668 103.578 188.077 98.5847 194.705C108.03 187.559 108.946 175.876 108.946 175.876ZM149.005 288.347C81.6582 306.486 46.0272 228.438 35.2396 187.928C30.2556 169.229 28.0799 155.067 27.5 145.928C27.4377 144.979 27.4665 144.179 27.5336 143.446C24.04 143.657 22.3674 145.473 22.7077 150.721C23.2876 159.855 25.4633 174.016 30.4473 192.721C41.2301 233.225 76.8659 311.273 144.213 293.134C158.872 289.185 169.885 281.992 178.152 272.81C170.532 279.692 160.995 285.112 149.005 288.347ZM161.661 128.11V132.903H188.077C187.535 131.206 186.989 129.677 186.447 128.11H161.661Z" fill="#2D4552"/>
-<path d="M193.981 167.584C205.861 170.958 212.144 179.287 215.465 186.658L228.711 190.42C228.711 190.42 226.904 164.623 203.57 157.995C181.741 151.793 168.308 170.124 166.674 172.496C173.024 167.972 182.297 164.268 193.981 167.584ZM299.422 186.777C277.573 180.547 264.145 198.916 262.535 201.255C268.89 196.736 278.158 193.031 289.837 196.362C301.698 199.741 307.976 208.06 311.307 215.436L324.572 219.212C324.572 219.212 322.736 193.41 299.422 186.777ZM286.262 254.795L176.072 223.99C176.072 223.99 177.265 230.038 181.842 237.869L274.617 263.805C282.255 259.386 286.262 254.795 286.262 254.795ZM209.867 321.102C122.618 297.71 133.166 186.543 147.284 133.865C153.097 112.156 159.073 96.0203 164.029 85.204C161.072 84.5953 158.623 86.1529 156.203 91.0746C150.941 101.747 144.212 119.124 137.7 143.45C123.586 196.127 113.038 307.29 200.283 330.682C241.406 341.699 273.442 324.955 297.323 298.659C274.655 319.19 245.714 330.701 209.867 321.102Z" fill="#2D4552"/>
-<path d="M161.661 262.296V239.863L99.3324 257.537C99.3324 257.537 103.938 230.777 136.444 221.556C146.302 218.762 154.713 218.781 161.661 220.123V128.11H192.869C189.471 117.61 186.184 109.526 183.423 103.909C178.856 94.612 174.174 100.775 163.545 109.665C156.059 115.919 137.139 129.261 108.668 136.933C80.1966 144.61 57.179 142.574 47.5752 140.911C33.9601 138.562 26.8387 135.572 27.5049 145.928C28.0847 155.062 30.2605 169.224 35.2445 187.928C46.0272 228.433 81.663 306.481 149.01 288.342C166.602 283.602 179.019 274.233 187.626 262.291H161.661V262.296ZM61.0848 188.484L108.946 175.876C108.946 175.876 107.551 194.288 89.6087 199.018C71.6614 203.743 61.0848 188.484 61.0848 188.484Z" fill="#E2574C"/>
-<path d="M341.786 129.174C329.345 131.355 299.498 134.072 262.612 124.185C225.716 114.304 201.236 97.0224 191.537 88.8994C177.788 77.3834 171.74 69.3802 165.788 81.4857C160.526 92.163 153.797 109.54 147.284 133.866C133.171 186.543 122.623 297.706 209.867 321.098C297.093 344.47 343.53 242.92 357.644 190.238C364.157 165.917 367.013 147.5 367.799 135.625C368.695 122.173 359.455 126.078 341.786 129.174ZM166.497 172.756C166.497 172.756 180.246 151.372 203.565 158C226.899 164.628 228.706 190.425 228.706 190.425L166.497 172.756ZM223.42 268.713C182.403 256.698 176.077 223.99 176.077 223.99L286.262 254.796C286.262 254.791 264.021 280.578 223.42 268.713ZM262.377 201.495C262.377 201.495 276.107 180.126 299.422 186.773C322.736 193.411 324.572 219.208 324.572 219.208L262.377 201.495Z" fill="#2EAD33"/>
-<path d="M139.88 246.04L99.3324 257.532C99.3324 257.532 103.737 232.44 133.607 222.496L110.647 136.33L108.663 136.933C80.1918 144.611 57.1742 142.574 47.5704 140.911C33.9554 138.563 26.834 135.572 27.5001 145.929C28.08 155.063 30.2557 169.224 35.2397 187.929C46.0225 228.433 81.6583 306.481 149.005 288.342L150.989 287.719L139.88 246.04ZM61.0848 188.485L108.946 175.876C108.946 175.876 107.551 194.288 89.6087 199.018C71.6615 203.743 61.0848 188.485 61.0848 188.485Z" fill="#D65348"/>
-<path d="M225.27 269.163L223.415 268.712C182.398 256.698 176.072 223.99 176.072 223.99L232.89 239.872L262.971 124.281L262.607 124.185C225.711 114.304 201.232 97.0224 191.532 88.8994C177.783 77.3834 171.735 69.3802 165.783 81.4857C160.526 92.163 153.797 109.54 147.284 133.866C133.171 186.543 122.623 297.706 209.867 321.097L211.655 321.5L225.27 269.163ZM166.497 172.756C166.497 172.756 180.246 151.372 203.565 158C226.899 164.628 228.706 190.425 228.706 190.425L166.497 172.756Z" fill="#1D8D22"/>
-<path d="M141.946 245.451L131.072 248.537C133.641 263.019 138.169 276.917 145.276 289.195C146.513 288.922 147.74 288.687 149 288.342C152.302 287.451 155.364 286.348 158.312 285.145C150.371 273.361 145.118 259.789 141.946 245.451ZM137.7 143.451C132.112 164.307 127.113 194.326 128.489 224.436C130.952 223.367 133.554 222.371 136.444 221.551L138.457 221.101C136.003 188.939 141.308 156.165 147.284 133.866C148.799 128.225 150.318 122.978 151.832 118.085C149.393 119.637 146.767 121.228 143.776 122.867C141.759 129.093 139.722 135.898 137.7 143.451Z" fill="#C04B41"/>
+    <symbol id="mask" viewBox="0 0 24 24">
+      <path d="M2 6.5C6 5 9 8 12 8s6-3 10-1.5c0 6-1.8 11-6 11-2.1 0-2.7-2.5-4-2.5s-1.9 2.5-4 2.5c-4.2 0-6-5-6-11Z"/>
+      <path fill="currentColor" stroke="none" d="M5 10c2.8-.4 4.5.7 5 3-2.8.5-4.6-.5-5-3Zm14 0c-2.8-.4-4.5.7-5 3 2.8.5 4.6-.5 5-3Z"/>
     </symbol>
   </svg>
   <header>
@@ -473,7 +471,7 @@
             <dd>
               <span><svg aria-hidden="true" class="mark" viewBox="0 0 20 20"><path fill="#ed9415" d="M10 0 19 5v10l-9 5-9-5V5Z"/><path d="m1 5 9 5 9-5M10 10v10" stroke="white" fill="none"/></svg>AWS (EC2, ECS, S3, RDS, DynamoDB, SQS, Bedrock)</span>
               <span><svg aria-hidden="true" class="mark" viewBox="0 0 20 20"><path fill="#ed9415" d="M10 0 19 5v10l-9 5-9-5V5Z"/><path d="m1 5 9 5 9-5M10 10v10" stroke="white" fill="none"/></svg>AWS CDK</span>
-              <span><svg aria-hidden="true" class="mark" viewBox="0 0 20 20"><path fill="#326ce5" d="M10 0 18 4l2 9-6 7H6l-6-7 2-9Z"/><g stroke="white" fill="none" stroke-width="1.2"><circle cx="10" cy="10" r="5"/><path d="M10 10V3m0 7 5.5-4.4M10 10l7 1.6M10 10l3 6.4M10 10l-3 6.4M10 10l-7 1.6m7-1.6L4.5 5.6"/></g></svg>Kubernetes (K8s)</span>
+              <span><svg aria-hidden="true" class="mark" viewBox="0 0 20 20"><path fill="#326ce5" d="M10 0 18 4l2 9-6 7H6l-6-7 2-9Z"/><g stroke="white" fill="none" stroke-width="1.2"><circle cx="10" cy="10" r="5"/><path d="M10 10V3m0 7 5.5-4.4M10 10l7 1.6M10 10l3 6.4M10 10l-3 6.4M10 10l-7 1.6m7-1.6L4.5 5.6"/></g></svg>Kubernetes</span>
               <span><svg aria-hidden="true" class="mark" viewBox="0 0 20 20"><path fill="#1689ed" d="M0 10h15l3-4 2 4-3 2Q9 24 0 10M1 9V6h3v3zm4 0V6h3v3zm4 0V6h3v3zM5 5V2h3v3zm4 0V2h3v3z"/></svg>Docker</span>
               <span><svg aria-hidden="true" class="mark" viewBox="0 0 20 20"><g stroke="#3383f3" stroke-width="1.8" fill="none"><circle cx="5" cy="5" r="4"/><circle cx="15" cy="15" r="4"/><path d="M5 9v6h6M3 5l2 1 2-3"/></g></svg>GitHub Actions</span>
             </dd>
@@ -542,27 +540,32 @@
               <h4><a href="https://github.com/ELSAPHABA/DocSuri" target="_blank" rel="noopener noreferrer">DocSuri</a> <span class="team">Team Project</span></h4>
               <div class="date"><time datetime="2026-06-18">2026.06.18</time></div>
               <div class="overview">
-                <p>AI·머신러닝 연구자를 위한 arXiv 논문 검색 서비스입니다.</p>
+                <p>AI·머신러닝 연구자를 위한 arXiv 논문 검색 서비스</p>
                 <ul>
-                  <li>키워드와 의미를 함께 비교해 관련 논문을 찾습니다.</li>
-                  <li>비동기 워커가 공개 이용 조건을 확인하고 원문을 저장합니다.</li>
-                  <li>긴 논문은 구간별로 나눠 임베딩한 뒤 OpenSearch에 색인합니다.</li>
-                  <li>한국어 요약과 번역을 원문 근거와 대조할 수 있도록 설계했습니다.</li>
+                  <li>키워드 일치도와 의미 유사도를 결합한 관련 논문 탐색</li>
+                  <li>비동기 워커로 공개 이용 조건 확인 및 원문 저장</li>
+                  <li>논문을 구간별로 나눠 임베딩한 뒤 OpenSearch에 색인</li>
+                  <li>한국어 요약과 번역을 원문 근거와 대조할 수 있도록 설계</li>
                 </ul>
               </div>
               <ul class="stack" aria-label="기술 스택"><li>AWS CDK</li><li>FastAPI</li><li>Next.js</li><li>OpenSearch</li><li>Bedrock</li></ul>
-              <a href="https://github.com/ELSAPHABA/DocSuri/blob/develop/ingestion/README.md" target="_blank" rel="noopener noreferrer" class="readme" aria-label="DocSuri 논문 수집 모듈 README"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>README<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+              <div class="project-actions">
+                <a href="https://github.com/ELSAPHABA/DocSuri/blob/develop/ingestion/README.md" target="_blank" rel="noopener noreferrer" class="readme" aria-label="DocSuri 논문 수집 모듈 README"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>README<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+                <a class="presentation" href="/DocSuri_Presentation.pdf" download="DocSuri_Presentation.pdf" aria-label="DocSuri Presentation PDF 다운로드">
+                  <svg class="icon" aria-hidden="true"><use href="#save"/></svg>Presentation
+                </a>
+              </div>
             </article>
             <article class="project" data-short="Auto-Axe">
               <h4><a href="https://github.com/ELSAPHABA/Auto-Axe" target="_blank" rel="noopener noreferrer">Auto-Axe</a> <span class="progress" lang="en">In Progress</span></h4>
               <div class="date"><time datetime="2026-10-20">2026.10.20</time></div>
               <div class="overview">
-                <p>NH투자증권 나무 OpenAPI를 활용한 규칙 기반 매매 시스템입니다.</p>
+                <p>NH투자증권 나무 OpenAPI 기반 매매 전략 자동화 시스템</p>
                 <ul>
-                  <li>시장 데이터 수집 일정과 실행 이력을 한곳에서 관리합니다.</li>
-                  <li>시계열 원본을 보존하고 계산한 지표를 대시보드에 표시합니다.</li>
-                  <li>여러 지표의 조건을 조합해 매매 전략을 구성합니다.</li>
-                  <li>같은 조건을 반복 평가해도 주문이 중복되지 않도록 검증 중입니다.</li>
+                  <li>시장 데이터 수집 일정과 실행 이력 통합 관리</li>
+                  <li>시계열 원본 보존 및 대시보드에 계산 결과 표시</li>
+                  <li>여러 지표의 조건을 조합해 매매 전략 구성</li>
+                  <li>동일 조건을 반복 평가할 때 중복 주문 방지 로직 검증 중</li>
                 </ul>
               </div>
               <ul class="stack" aria-label="기술 스택"><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>React</li><li>TypeScript</li></ul>
@@ -581,12 +584,12 @@
               <h4><a href="https://github.com/ELSAPHABA/DocVue" target="_blank" rel="noopener noreferrer">DockVue</a> <span class="progress" lang="en">In Progress</span></h4>
               <div class="date"><time datetime="2026-11-21">2026.11.21</time></div>
               <div class="overview">
-                <p>강의 영상의 각 구간에 개발 실습 환경을 연결하는 플랫폼입니다.</p>
+                <p>강의 영상의 각 구간에 개발 실습 환경을 연결하는 플랫폼</p>
                 <ul>
-                  <li>강사는 영상 타임라인을 나누고 구간별 실습 지점을 지정합니다.</li>
-                  <li>대용량 영상은 끊긴 지점부터 업로드하고 HLS로 변환합니다.</li>
-                  <li>학습자는 원하는 구간으로 이동하거나 이어서 시청할 수 있습니다.</li>
-                  <li>구간별 Docker 환경과 AI 실습 지침을 함께 제공하도록 설계했습니다.</li>
+                  <li>강사가 타임라인을 나누고 구간별 실습 시작점 지정</li>
+                  <li>대용량 영상의 업로드 재개 및 HLS 변환 지원</li>
+                  <li>학습자가 선택한 구간으로 이동하거나 마지막 시청 지점부터 이어보기</li>
+                  <li>구간별 Docker 환경과 AI 실습 지침을 함께 제공하도록 설계</li>
                 </ul>
               </div>
               <ul class="stack" aria-label="기술 스택"><li>Java</li><li>Spring</li><li>Angular</li><li>Vue</li><li>Docker</li><li>FFmpeg</li></ul>
@@ -601,12 +604,12 @@
               <h4><a href="https://github.com/ELSAPHABA/DCinside-Scraper" target="_blank" rel="noopener noreferrer">DCinside</a></h4>
               <div class="date"><time datetime="2026-06-20">2026.06.20</time></div>
               <div class="overview">
-                <p>디시인사이드 갤러리의 게시글과 댓글을 수집합니다.</p>
+                <p>디시인사이드 갤러리 게시글·댓글 수집기</p>
                 <ul>
-                  <li>게시글 주소를 지정하거나 갤러리에서 키워드로 검색합니다.</li>
-                  <li>통합 검색에서 찾은 갤러리를 대상으로 다시 검색할 수 있습니다.</li>
-                  <li>본문과 댓글 외에 이미지와 동영상도 선택해 저장합니다.</li>
-                  <li>CLI와 MCP를 지원하며 컨테이너에서는 수집 진행 지점을 기록합니다.</li>
+                  <li>게시글 URL 직접 입력 및 갤러리별 키워드 검색 지원</li>
+                  <li>통합 검색으로 찾은 갤러리에서 키워드 재검색</li>
+                  <li>본문·댓글과 함께 이미지 및 동영상 선택 저장</li>
+                  <li>CLI·MCP 연동 및 컨테이너 환경에서 수집 진행 지점 기록</li>
                 </ul>
               </div>
               <ul class="stack" aria-label="기술 스택"><li>Python</li><li>BeautifulSoup</li><li>Polars</li><li>Docker</li><li>MCP</li></ul>
@@ -616,12 +619,12 @@
               <h4><a href="https://github.com/ELSAPHABA/FMKorea-Scraper-Scrapling" target="_blank" rel="noopener noreferrer">FMKorea</a></h4>
               <div class="date"><time datetime="2026-09-03">2026.09.03</time></div>
               <div class="overview">
-                <p>에펨코리아의 게시글과 댓글을 수집하는 도구입니다.</p>
+                <p>에펨코리아 게시글·댓글 수집기</p>
                 <ul>
-                  <li>게시판 검색과 통합 검색을 지원하며 새 글도 추적합니다.</li>
-                  <li>수집한 게시글은 중복을 확인한 뒤 JSONL로 저장합니다.</li>
-                  <li>중단한 작업을 이어가거나 파싱에 실패한 글만 다시 처리합니다.</li>
-                  <li>같은 수집 기능을 CLI와 MCP 도구로 제공합니다.</li>
+                  <li>게시판별 검색, 통합 검색 및 새 글 추적</li>
+                  <li>중복 게시글을 걸러낸 뒤 JSONL로 저장</li>
+                  <li>중단된 작업 재개 및 파싱 실패 게시글 선별 재처리</li>
+                  <li>CLI와 MCP에서 동일한 수집 기능 제공</li>
                 </ul>
               </div>
               <ul class="stack" aria-label="기술 스택"><li>Python</li><li><a href="https://github.com/D4Vinci/Scrapling" target="_blank" rel="noopener noreferrer">Scrapling</a></li><li>Polars</li><li>Docker</li><li>MCP</li></ul>
@@ -631,12 +634,12 @@
               <h4><a href="https://github.com/ELSAPHABA/11mazon_CherryPicker_Telegram_Bot" target="_blank" rel="noopener noreferrer">11mazon</a></h4>
               <div class="date"><time datetime="2025-06">2025.6</time> ~ <time datetime="2026-06">2026.6</time></div>
               <div class="overview">
-                <p>11번가 아마존에서 낱개 구매가 가능한 상품을 찾았습니다.</p>
+                <p>11번가 아마존에서 낱개 구매가 가능한 상품 탐색</p>
                 <ul>
-                  <li>선택한 카테고리에서 가격 범위에 맞는 상품을 조회했습니다.</li>
-                  <li>무한 스크롤로 목록을 읽고 광고와 묶음 행사 영역을 제외했습니다.</li>
-                  <li>상세 페이지에서 최소 주문 수량이 1개인지 확인했습니다.</li>
-                  <li>조건을 충족한 상품의 링크를 텔레그램 봇에 전달했습니다.</li>
+                  <li>카테고리별로 지정한 가격 범위의 상품 조회</li>
+                  <li>무한 스크롤로 목록을 읽고 광고와 묶음 행사 제외</li>
+                  <li>상품 상세 페이지에서 최소 주문 수량이 1개인지 확인</li>
+                  <li>조건을 충족한 상품의 링크를 텔레그램 봇에 전달</li>
                 </ul>
               </div>
               <ul class="stack" aria-label="기술 스택"><li>Python</li><li>Selenium</li><li>asyncio</li></ul>
@@ -646,12 +649,12 @@
               <h4><a href="https://github.com/ELSAPHABA/X-Markdown-Scraper" target="_blank" rel="noopener noreferrer">X</a> <span class="private" title="비공개 저장소"><svg class="icon" aria-hidden="true"><use href="#lock"/></svg>비공개</span></h4>
               <div class="date"><time datetime="2026-09-10">2026.09.10</time></div>
               <div class="overview">
-                <p>X(트위터)의 게시글을 Markdown 문서로 보관하는 프로젝트입니다.</p>
+                <p>X(트위터) 게시글을 Markdown 문서로 보관하는 프로젝트</p>
                 <ul>
-                  <li>Scrapling으로 게시글의 본문을 수집합니다.</li>
-                  <li>수집한 내용을 Markdown 형식의 텍스트로 옮깁니다.</li>
-                  <li>브라우저를 다시 열지 않고도 저장한 글을 읽을 수 있습니다.</li>
-                  <li>다른 노트와 함께 글을 검색하고 정리하는 것이 목적입니다.</li>
+                  <li>Scrapling을 이용한 게시글 본문 수집</li>
+                  <li>수집한 텍스트를 Markdown 문서로 변환</li>
+                  <li>브라우저 없이도 읽을 수 있는 파일로 저장</li>
+                  <li>기존 노트와 함께 게시글을 검색하고 정리하는 용도</li>
                 </ul>
               </div>
               <ul class="stack" aria-label="기술 스택"><li><a href="https://github.com/D4Vinci/Scrapling" target="_blank" rel="noopener noreferrer">Scrapling</a></li></ul>
@@ -661,12 +664,12 @@
               <h4><a href="https://github.com/ELSAPHABA/Daangn_Donate_Hunter" target="_blank" rel="noopener noreferrer">Daangn</a></h4>
               <div class="date"><time datetime="2026-04-05">2026.04.05</time></div>
               <div class="overview">
-                <p>당근에서 동네별 나눔 상품을 주기적으로 확인합니다.</p>
+                <p>당근 동네별 나눔 상품 수집기</p>
                 <ul>
-                  <li>검색에 쓰는 동네 이름과 고유 번호를 모아 목록으로 관리합니다.</li>
-                  <li>등록한 동네와 키워드를 조합해 새 나눔 게시글을 찾습니다.</li>
-                  <li>상품 제목에 제외 키워드가 들어간 게시글을 걸러냅니다.</li>
-                  <li>여러 동네에서 찾은 같은 상품을 URL 기준으로 구분합니다.</li>
+                  <li>동네 이름과 고유 번호를 수집해 검색 목록으로 관리</li>
+                  <li>등록한 동네와 키워드를 조합해 새 나눔 게시글 탐색</li>
+                  <li>상품 제목에 제외 키워드가 포함된 게시글 필터링</li>
+                  <li>여러 동네에 노출된 동일 상품을 URL 기준으로 식별</li>
                 </ul>
               </div>
               <ul class="stack" aria-label="기술 스택"><li>Python</li><li>BeautifulSoup</li><li>Requests</li><li>JSON</li></ul>
@@ -676,12 +679,12 @@
               <h4><a href="https://github.com/ELSAPHABA/5ch-Scraper" target="_blank" rel="noopener noreferrer">5ch</a></h4>
               <div class="date"><time datetime="2026-12-17">2026.12.17</time></div>
               <div class="overview">
-                <p>일본 커뮤니티 5ch의 스레드와 댓글을 수집합니다.</p>
+                <p>일본 커뮤니티 5ch의 스레드·댓글 수집기</p>
                 <ul>
-                  <li>키워드 검색 결과나 게시판 목록에서 스레드를 찾습니다.</li>
-                  <li>댓글 번호와 인용 관계를 보존해 대화 흐름을 추적합니다.</li>
-                  <li>작성 시각은 일본 현지 표기와 표준 시간 형식으로 기록합니다.</li>
-                  <li>Polars로 댓글을 집계하고 CSV와 Parquet 파일로 내보냅니다.</li>
+                  <li>키워드 검색 결과와 게시판 목록에서 스레드 탐색</li>
+                  <li>대화 흐름을 추적할 수 있도록 댓글 번호와 인용 관계 보존</li>
+                  <li>일본 현지 표기와 표준 시간 형식으로 작성 시각 기록</li>
+                  <li>Polars로 댓글을 집계하고 CSV·Parquet 파일로 내보내기</li>
                 </ul>
               </div>
               <ul class="stack" aria-label="기술 스택"><li>Python</li><li>HTTPX</li><li>BeautifulSoup</li><li><a href="https://github.com/D4Vinci/Scrapling" target="_blank" rel="noopener noreferrer">Scrapling</a></li><li>Polars</li></ul>
@@ -691,12 +694,12 @@
               <h4><a href="https://github.com/ELSAPHABA/YahooJPNews-Scraper" target="_blank" rel="noopener noreferrer">YahooJPNews</a></h4>
               <div class="date"><time datetime="2026-12-17">2026.12.17</time></div>
               <div class="overview">
-                <p>야후 재팬 뉴스의 공개 기사와 독자 반응을 수집합니다.</p>
+                <p>야후 재팬 뉴스의 공개 기사와 독자 반응 수집기</p>
                 <ul>
-                  <li>기사 주소를 직접 입력하거나 키워드 검색 결과를 순회합니다.</li>
-                  <li>원댓글과 답글을 구분하고 각각의 반응을 함께 기록합니다.</li>
-                  <li>기사 한 편과 관련 댓글을 JSONL 파일의 한 줄에 저장합니다.</li>
-                  <li>중단한 작업은 이어서 실행하고 분석에 실패한 항목만 재처리합니다.</li>
+                  <li>기사 URL 직접 입력 및 키워드 검색 결과 순회</li>
+                  <li>원댓글과 답글을 구분해 각각의 반응 기록</li>
+                  <li>기사 한 편과 관련 댓글을 JSONL 파일의 한 줄에 저장</li>
+                  <li>중단된 작업 재개 및 파싱 실패 항목 선별 재처리</li>
                 </ul>
               </div>
               <ul class="stack" aria-label="기술 스택"><li>Python</li><li><a href="https://github.com/D4Vinci/Scrapling" target="_blank" rel="noopener noreferrer">Scrapling</a></li><li>JSONL</li></ul>
@@ -711,12 +714,12 @@
               <h4><a href="https://github.com/ELSAPHABA/Daangn_Donate_Hunter" target="_blank" rel="noopener noreferrer">Daangn Donate Hunter</a></h4>
               <div class="date"><time datetime="2026-04-05">2026.04.05</time></div>
               <div class="overview">
-                <p>관심 있는 물건이 당근에 나눔으로 올라오면 알려 주는 봇입니다.</p>
+                <p>관심 있는 물건의 당근 나눔 소식을 전하는 텔레그램 봇</p>
                 <ul>
-                  <li>텔레그램에서 동네와 검색어를 등록하고 알림을 켜거나 끕니다.</li>
-                  <li>사용자별로 받고 싶지 않은 상품의 키워드를 설정합니다.</li>
-                  <li>새 나눔 글을 찾으면 상품명과 바로 가기 링크를 보냅니다.</li>
-                  <li>이미 알린 상품은 다른 검색 조건에 걸려도 다시 보내지 않습니다.</li>
+                  <li>텔레그램에서 검색 동네와 키워드 등록 및 알림 설정</li>
+                  <li>사용자별로 알림에서 제외할 상품 키워드 지정</li>
+                  <li>새 나눔 글을 발견하면 상품명과 바로 가기 링크 전송</li>
+                  <li>여러 검색 조건에 일치하는 상품의 중복 알림 방지</li>
                 </ul>
               </div>
               <ul class="stack" aria-label="기술 스택"><li>Python</li><li>BeautifulSoup</li><li>Telegram</li><li>Docker</li></ul>
@@ -726,12 +729,12 @@
               <h4><a href="https://github.com/ELSAPHABA/NewPost_Telegram_Notification_Bot" target="_blank" rel="noopener noreferrer">NewPost Notification Bot</a></h4>
               <div class="date"><time datetime="2025-06-29">2025.06.29</time></div>
               <div class="overview">
-                <p>여러 사이트의 새 글과 가격 변화를 텔레그램으로 알립니다.</p>
+                <p>여러 사이트의 새 글과 가격 변화를 알리는 텔레그램 봇</p>
                 <ul>
-                  <li>관심 게시판과 할인 사이트를 정해진 주기로 확인합니다.</li>
-                  <li>새 글이 올라오거나 가격·캐시백 조건을 충족하면 알림을 보냅니다.</li>
-                  <li>발송 이력을 SQLite에 남겨 재시작 후 중복 알림을 막습니다.</li>
-                  <li>GitHub Actions로 Raspberry Pi에 컨테이너를 배포합니다.</li>
+                  <li>관심 게시판과 할인 사이트를 일정한 주기로 확인</li>
+                  <li>새 글 등록 또는 가격·캐시백 조건 충족 시 알림 전송</li>
+                  <li>발송 이력을 SQLite에 저장해 재시작 후 중복 알림 방지</li>
+                  <li>GitHub Actions로 Raspberry Pi에 컨테이너 배포</li>
                 </ul>
               </div>
               <ul class="stack" aria-label="기술 스택"><li>Python</li><li>SQLite</li><li>Telegram</li><li>Docker</li><li>GitHub Actions</li></ul>
@@ -741,12 +744,12 @@
               <h4><a href="https://github.com/ELSAPHABA/11mazon_CherryPicker_Telegram_Bot" target="_blank" rel="noopener noreferrer">11mazon_CherryPicker_Telegram_Bot</a></h4>
               <div class="date"><time datetime="2025-06">2025.6</time> ~ <time datetime="2026-06">2026.6</time></div>
               <div class="overview">
-                <p>할인 쿠폰을 쓰기 좋은 11마존 상품을 알려 주던 봇입니다.</p>
+                <p>할인 쿠폰 사용 조건에 맞는 11마존 상품 알림 봇</p>
                 <ul>
-                  <li>텔레그램 대화창에서 원하는 가격 범위를 설정했습니다.</li>
-                  <li>버튼으로 카테고리를 고르고 탐색을 일시 정지하거나 재개했습니다.</li>
-                  <li>낱개로 살 수 있는 상품을 찾으면 구독자에게 링크를 보냈습니다.</li>
-                  <li>11번가와 아마존의 제휴 종료에 맞춰 운영을 마쳤습니다.</li>
+                  <li>텔레그램 대화창에서 원하는 가격 범위 설정</li>
+                  <li>버튼으로 카테고리 선택 및 탐색 일시 정지·재개</li>
+                  <li>낱개 구매가 가능한 상품의 링크를 구독자에게 전송</li>
+                  <li>11번가와 아마존의 제휴 종료에 따라 서비스 운영 종료</li>
                 </ul>
               </div>
               <ul class="stack" aria-label="기술 스택"><li>Python</li><li>Selenium</li><li>Telegram</li><li>asyncio</li></ul>
@@ -756,12 +759,12 @@
               <h4><a href="https://github.com/ELSAPHABA/Dual_FindMy_ESP32" target="_blank" rel="noopener noreferrer">Dual_FindMy_ESP32</a> <span class="progress" lang="en">In Progress</span></h4>
               <div class="date"><time datetime="2025-08-29">2025.08.29</time></div>
               <div class="overview">
-                <p>ESP32 한 대로 두 가지 기기 찾기 방식을 실험하는 펌웨어입니다.</p>
+                <p>ESP32 한 대로 두 가지 기기 찾기 방식을 실험하는 펌웨어</p>
                 <ul>
-                  <li>OpenHaystack과 GoogleFindMyTools를 바탕으로 개발합니다.</li>
-                  <li>두 방식의 BLE 신호를 하나의 NimBLE 스택에서 처리합니다.</li>
-                  <li>타이머를 이용해 두 광고 형식을 번갈아 송출합니다.</li>
-                  <li>보드별 설정을 분리하고 신호 전환 과정을 검증하는 중입니다.</li>
+                  <li>OpenHaystack과 GoogleFindMyTools를 바탕으로 개발</li>
+                  <li>하나의 NimBLE 스택에서 두 방식의 BLE 신호 처리</li>
+                  <li>타이머로 두 가지 광고 형식을 번갈아 송출</li>
+                  <li>보드별 설정 분리 및 신호 전환 과정 검증 중</li>
                 </ul>
               </div>
               <ul class="stack" aria-label="기술 스택"><li>C</li><li>ESP-IDF</li><li>NimBLE</li><li>Bluetooth LE</li><li>Python</li></ul>
@@ -771,12 +774,12 @@
               <h4><a href="https://github.com/ELSAPHABA/AdGuard-Waker" target="_blank" rel="noopener noreferrer">AdGuard Waker</a></h4>
               <div class="date"><time datetime="2026-11-16">2026.11.16</time></div>
               <div class="overview">
-                <p>잠시 꺼 둔 AdGuard 보호 기능을 다시 켜 주는 Android 앱입니다.</p>
+                <p>잠시 꺼 둔 AdGuard 보호 기능을 다시 켜는 Android 앱</p>
                 <ul>
-                  <li>보호 시작과 필터 업데이트 확인 주기를 따로 설정합니다.</li>
-                  <li>공식 자동화 기능을 이용해 루팅이나 상주 서비스 없이 동작합니다.</li>
-                  <li>기기를 재부팅하면 첫 잠금 해제 이후 예약을 복구합니다.</li>
-                  <li>앱 안에서 한국어와 영어를 즉시 전환할 수 있습니다.</li>
+                  <li>보호 시작과 필터 업데이트 확인 주기를 각각 설정</li>
+                  <li>공식 자동화 기능을 이용해 루팅이나 상주 서비스 없이 실행</li>
+                  <li>재부팅 후 첫 잠금 해제 시 기존 예약 복구</li>
+                  <li>앱 내에서 한국어와 영어 즉시 전환</li>
                 </ul>
               </div>
               <ul class="stack" aria-label="기술 스택"><li>Kotlin</li><li>Android SDK</li><li>Gradle</li><li>GitHub Actions</li></ul>
@@ -788,10 +791,10 @@
       <section class="block" id="interests">
         <h2><span>Interests</span></h2>
         <ul class="interest-list">
-          <li><svg class="icon" aria-hidden="true"><use href="#code"/></svg><div><h3>Web Scraping</h3><p>비동기 수집과 브라우저 자동화로 데이터를 모으고, 중단된 지점부터 다시 수집할 수 있는 구조를 설계합니다.</p></div></li>
-          <li><svg class="icon" aria-hidden="true"><use href="#bolt"/></svg><div><h3>Automation</h3><p>웹사이트의 변화를 감지하는 알림 봇을 만들고, 운영체제에서 반복하는 작업을 스크립트로 자동화합니다.</p></div></li>
-          <li><svg class="icon" aria-hidden="true"><use href="#masks"/></svg><div><h3>Anti-Detect</h3><p>CAPTCHA와 봇 탐지의 작동 방식, 브라우저 자동화 환경에서 나타나는 탐지 신호에 관심이 있습니다.</p></div></li>
-          <li><svg class="icon" aria-hidden="true"><use href="#server"/></svg><div><h3>Self-hosting</h3><p>홈 서버에서 컨테이너로 서비스를 직접 운영하며 배포와 장애 복구 과정을 관리합니다.</p></div></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#code"/></svg><div><h3>Web Scraping</h3><p>비동기 데이터 수집, 브라우저 자동화, 중단 지점부터 재개 가능한 수집 파이프라인 설계</p></div></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#bolt"/></svg><div><h3>Automation</h3><p>웹사이트 변경 감지, 알림 봇 개발, 운영체제의 반복 작업을 자동화하는 스크립트 작성</p></div></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#mask"/></svg><div><h3>Anti-Detect</h3><p>CAPTCHA와 봇 탐지 원리 탐구, 브라우저 자동화 환경에서 발생하는 탐지 신호 분석</p></div></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#server"/></svg><div><h3>Self-hosting</h3><p>홈 서버에서 컨테이너 기반 서비스 운영 및 배포·장애 복구 관리</p></div></li>
         </ul>
       </section>
     </div>
