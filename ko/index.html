@@ -147,14 +147,14 @@
     .stack { padding-top:16px; border-top:1px solid var(--edge); display:flex; flex-wrap:wrap; gap:6px; font:600 12px/1.5 Arial,sans-serif }
     .stack li { padding:4px 8px; background:var(--wash); border-radius:4px }
     .project-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px }
-    .project-actions .readme { margin-top:0 }
-    .readme,.presentation,.server-image { display:inline-flex; align-items:center; align-self:start; margin-top:20px; gap:8px; font-size:13px;
+    .project-actions a { margin-top:0; padding-inline:10px; gap:6px }
+    .readme,.presentation,.architecture,.server-image { display:inline-flex; align-items:center; align-self:start; margin-top:20px; gap:8px; font-size:13px;
       font-weight:600; color:var(--ink); border-radius:6px; padding:8px 12px; border:1px solid var(--edge) }
     .presentation { margin-top:0; color:var(--blue); background:var(--tint); border-color:transparent }
     .presentation:hover { border-color:currentColor }
     .server-image { margin-top:12px; color:var(--blue) }
-    .readme:hover,.server-image:hover { color:var(--blue); background:var(--tint) }
-    .readme .icon:last-child,.server-image .icon:last-child { width:14px; height:14px }
+    .readme:hover,.architecture:hover,.server-image:hover { color:var(--blue); background:var(--tint) }
+    .readme .icon:last-child,.architecture .icon:last-child,.server-image .icon:last-child { width:14px; height:14px }
     .interest-list { gap:26px 50px }
     .interest-list li { display:flex; align-items:start; gap:14px }
     .interest-list li > .icon { color:var(--blue); width:23px; height:23px; margin-top:2px }
@@ -557,9 +557,12 @@
               </div>
               <ul class="stack" aria-label="기술 스택"><li>AWS CDK</li><li>FastAPI</li><li>Next.js</li><li>OpenSearch</li><li>Bedrock</li></ul>
               <div class="project-actions">
-                <a href="https://github.com/ELSAPHABA/DocSuri/blob/develop/ingestion/README.md" target="_blank" rel="noopener noreferrer" class="readme" aria-label="DocSuri 논문 수집 모듈 README"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>README<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+                <a href="https://github.com/80-hours-a-week/DocSuri-wiki/wiki" target="_blank" rel="noopener noreferrer" class="readme" aria-label="DocSuri README (GitHub Wiki)"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>README<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
                 <a class="presentation" href="/DocSuri_Presentation.pdf" download="DocSuri_Presentation.pdf" aria-label="DocSuri Presentation PDF 다운로드">
                   <svg class="icon" aria-hidden="true"><use href="#save"/></svg>Presentation
+                </a>
+                <a class="architecture" href="https://github.com/ELSAPHABA/elsaphaba.github.io/blob/main/DocSuri_AWS_Full_Architecture.jpg" target="_blank" rel="noopener noreferrer" aria-label="DocSuri AWS Architecture">
+                  <svg class="icon" aria-hidden="true"><use href="#cloud"/></svg>AWS Architecture<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
                 </a>
               </div>
             </article>
