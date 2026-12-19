@@ -659,10 +659,11 @@
               <div class="overview">
                 <p>에펨코리아 게시글·댓글 수집기</p>
                 <ul>
-                  <li>게시판별 검색, 통합 검색 및 새 글 추적</li>
-                  <li>중복 게시글을 걸러낸 뒤 JSONL로 저장</li>
-                  <li>중단된 작업 재개 및 파싱 실패 게시글 선별 재처리</li>
-                  <li>CLI와 MCP에서 동일한 수집 기능 제공</li>
+                  <li>게시판별 키워드 검색과 통합·심층 검색 지원</li>
+                  <li>날짜·글번호 범위별 수집과 실시간 새 글 추적</li>
+                  <li>HTTP 요청 차단 시 Scrapling 브라우저로 자동 재시도</li>
+                  <li>중복 게시글 제거 후 본문과 댓글을 JSONL로 저장</li>
+                  <li>체크포인트 기반 작업 재개 및 파싱 실패 게시글 선별 재처리</li>
                 </ul>
               </div>
               <ul class="stack" aria-label="기술 스택"><li>Python</li><li><a href="https://github.com/D4Vinci/Scrapling" target="_blank" rel="noopener noreferrer">Scrapling</a></li><li>Polars</li><li>Docker</li><li>MCP</li></ul>
