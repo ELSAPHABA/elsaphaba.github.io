@@ -1,1 +1,722 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="백엔드·클라우드 개발자 홍석현의 기술 스택, 학력, 자격증과 GitHub 프로젝트">
+  <title>홍석현 | Backend &amp; Cloud Developer</title>
+  <script>
+    const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+    function preferredTheme() {
+      try {
+        const saved = localStorage.getItem('portfolio-theme');
+        if (saved === 'dark' || saved === 'light') return saved;
+      } catch {}
+      return systemTheme.matches ? 'dark' : 'light';
+    }
+    document.documentElement.dataset.theme = preferredTheme();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper:#fff; --ink:#101b32; --body:#273750; --muted:#5e6c83;
+      --blue:#205de5; --edge:#dfe6f0; --wash:#f5f8fd; --tint:#ecf3ff;
+      --hero:#f1f6ff; --grid:#83a7dc; --wire:#538dfe; --glass:#ffffffed;
+      --mono:ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+      --bar:78px;
+    }
+    :root[data-theme=dark] {
+      color-scheme:dark;
+      --paper:#0c1423; --ink:#f0f5ff; --body:#dae4f6; --muted:#a1b2cc;
+      --blue:#83b1ff; --edge:#243754; --wash:#152237; --tint:#162d51;
+      --hero:#102141; --grid:#5178b1; --wire:#639cff; --glass:#0c1423ef;
+    }
+    * { box-sizing:border-box }
+    html { scroll-behavior:smooth; scroll-padding-top:var(--bar) }
+    body { margin:0; font:16px/1.55 Arial,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans CJK KR',sans-serif;
+      color:var(--body); background:var(--paper); -webkit-font-smoothing:antialiased; word-break:keep-all }
+    h1,h2,h3,p,dl,dd,ul { margin:0 }
+    h1,h2,h3,dt { color:var(--ink) }
+    ul { padding:0; list-style:none }
+    a,button { color:inherit; text-decoration:none; -webkit-tap-highlight-color:transparent }
+    button { cursor:pointer; background:none; border:0; padding:0; font:inherit }
+    :focus-visible { outline:3px solid var(--blue); outline-offset:4px }
+    ::selection { background:#c1d9ff; color:#0d2250 }
+    .wrap { width:min(1112px,88%); margin-inline:auto }
+    .icon { width:1.25em; height:1.25em; fill:none; stroke:currentColor; stroke-width:1.8;
+      stroke-linejoin:round; stroke-linecap:round; flex:none; vertical-align:middle }
+    .sprite { position:absolute; width:0; height:0; overflow:hidden }
+    header { position:sticky; top:0; z-index:4; border-bottom:1px solid var(--edge);
+      background:var(--glass); backdrop-filter:blur(14px) }
+    .top { height:calc(var(--bar) - 1px); display:flex; align-items:center; justify-content:space-between }
+    .brand,.actions,.btn,nav,.round,.tools,dt,h2,.project-list a,footer .wrap,.interest-list li { display:flex; align-items:center }
+    .brand { gap:10px; color:var(--ink); font-size:19px; font-weight:800; letter-spacing:-.6px }
+    .brand svg { width:34px; height:36px; color:var(--blue) }
+    nav { height:100%; gap:clamp(22px,3vw,44px); margin-right:6% }
+    nav a { display:flex; position:relative; align-items:center; height:100%; font-size:15px; font-weight:600; letter-spacing:-.25px }
+    nav a[aria-current],nav a:hover,.contact a:hover,footer a:hover { color:var(--blue) }
+    nav a[aria-current]::after { content:''; position:absolute; bottom:-1px; inset-inline:0; height:3px; background:currentColor }
+    .round { width:41px; height:41px; border-radius:50%; border:1px solid var(--edge); justify-content:center; color:var(--ink) }
+    .round:hover { background:var(--wash); color:var(--blue) }
+    .tools { gap:10px }
+    #menu,.sun,[data-theme=dark] .moon { display:none }
+    [data-theme=dark] .sun { display:block }
+    #about { overflow:hidden; border-bottom:1px solid var(--edge);
+      background:linear-gradient(108deg,var(--paper) 5%,var(--hero) 98%) }
+    .hero { display:grid; grid-template-columns:42% 58%; align-items:center; padding-block:66px 70px; position:relative }
+    .identity { position:relative; z-index:1 }
+    .role { font:700 14px/1.5 var(--mono); color:var(--blue); letter-spacing:1.25px; text-transform:uppercase;
+      display:flex; gap:12px; align-items:center }
+    .role::before { content:''; width:30px; height:2px; background:currentColor }
+    h1 { font-size:clamp(64px,5.7vw,82px); line-height:1.22; letter-spacing:-.064em; margin:14px 0 0 -4px }
+    h1::after,h2 span::after { content:'.'; font-family:Arial,sans-serif; color:var(--blue) }
+    .intro { min-height:34px; white-space:pre-line; overflow-wrap:anywhere }
+    .intro:not(:empty) { padding-block:18px 22px }
+    .contact { display:grid; gap:13px; font-size:16px; letter-spacing:-.2px }
+    .contact div { display:flex; align-items:center }
+    .contact dt { width:116px; color:var(--muted); font-size:14px; font-weight:500; gap:13px }
+    .contact .icon { color:var(--blue); width:19px; height:19px }
+    .contact dd { font-weight:500 }
+    .contact a { font-size:17px }
+    .actions { margin-top:34px; gap:12px }
+    .btn { height:48px; justify-content:center; gap:10px; border-radius:8px; padding:0 21px;
+      font-size:15px; font-weight:bold; letter-spacing:-.25px; line-height:1; transition:background .16s,transform .16s }
+    .btn:hover { transform:translateY(-2px) }
+    .github { background:var(--paper); border:1px solid #a5b3c76e; color:var(--ink) }
+    .github:hover { background:var(--tint) }
+    .github .icon:first-child { width:21px; height:21px; fill:currentColor; stroke:none }
+    .github .icon:last-child { width:15px; height:15px }
+    .download { background:#205de5; color:white; box-shadow:0 3px 7px #1052cc20 }
+    .download:hover { background:#124dc9 }
+    .figure { width:100%; position:absolute; right:-5.3%; top:50%; transform:translateY(-50%); max-width:64%; pointer-events:none }
+    .network { stroke:var(--wire); stroke-width:2; fill:none; stroke-linejoin:round }
+    .packet { stroke-dasharray:7 310; stroke-linecap:round; stroke-width:4; stroke:var(--blue);
+      animation:traffic 7s linear infinite }
+    @keyframes traffic { to { stroke-dashoffset:-317 } }
+    .block { padding:58px 0 62px; border-bottom:1px solid var(--edge) }
+    h2 { font-size:36px; line-height:1.15; letter-spacing:-1.45px; margin-bottom:28px; gap:23px }
+    h2::after { content:''; flex:1; height:1px; background:var(--edge) }
+    .skills > div,.project-group { display:grid; grid-template-columns:24% 1fr; align-items:center; padding:14px 0 }
+    .skills > div+div,.project-group+.project-group { border-top:1px solid var(--edge) }
+    .skills dt,.project-group h3 { gap:14px; font-weight:600; font-size:16px; letter-spacing:-.25px }
+    .skills dt .icon { width:22px; height:22px; color:var(--blue) }
+    .skills dd,.project-list,.interest-list { display:flex; flex-wrap:wrap; gap:9px }
+    .skills dd span { background:var(--wash); border-radius:6px; padding:7px 12px; display:inline-flex; align-items:center;
+      gap:8px; font:600 14px/1.5 Arial,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; letter-spacing:-.2px }
+    .mark { width:18px; height:18px; flex:none; color:var(--ink) }
+    .split section { scroll-margin-top:36px }
+    .split { display:grid; grid-template-columns:42% 1fr; gap:7% }
+    .record { display:flex; align-items:flex-start; gap:16px }
+    .record+.record { margin-top:23px }
+    .record>svg { width:46px; height:46px; padding:11px; color:var(--blue); background:var(--tint); border-radius:10px }
+    .record h3 { font-size:19px; line-height:1.4; letter-spacing:-.45px }
+    .record p { margin-top:5px; font-size:15px; color:var(--muted); letter-spacing:-.25px }
+    .project-group { align-items:start; padding-block:22px }
+    .project-group h3 { padding-block:6px }
+    .project-group small { display:block; font:12px/1.6 var(--mono); color:var(--muted) }
+    .project-list { gap:11px }
+    .project-list a { max-width:100%; border-radius:7px; padding:9px 13px; border:1px solid var(--edge); gap:12px;
+      font-size:15px; font-weight:600; line-height:1.5; overflow-wrap:anywhere; min-width:0 }
+    .project-list a:hover { color:var(--blue); background:var(--wash); border-color:currentColor }
+    .project-list .icon { width:16px; height:16px; color:var(--blue) }
+    .project-list .lock { color:var(--muted); margin-right:-5px }
+    .interest-list { gap:30px 50px }
+    .interest-list li { gap:11px; font-size:17px; font-weight:600 }
+    .interest-list svg { color:var(--blue) }
+    footer .wrap { justify-content:space-between; padding:28px 0; font:14px var(--mono); color:var(--muted) }
+    @media(max-width:980px) {
+      nav { margin:0; gap:20px }
+      .hero { padding-block:54px }
+      .figure { max-width:60% }
+      .skills>div,.project-group { grid-template-columns:29% 1fr }
+      .split { gap:5% }
+      .role { font-size:12px; letter-spacing:.8px }
+      .btn { padding-inline:16px }
+    }
+    @media(max-width:820px) {
+      :root { --bar:66px }
+      #menu { display:flex; border:0; width:36px }
+      nav { display:none; position:absolute; inset:100% 0 auto; height:auto; background:var(--paper); padding:12px 6% 18px;
+        box-shadow:0 15px 18px #132f5110; border-block:1px solid var(--edge) }
+      nav.open { display:grid; grid-template-columns:repeat(2,1fr); gap:0 }
+      nav a { padding:10px 0 }
+      nav a[aria-current]::after { display:none }
+      .hero { grid-template-columns:53% 47% }
+      .figure { max-width:56%; right:-6% }
+      .skills>div,.project-group { grid-template-columns:1fr; gap:14px; padding:19px 0 }
+      .block { padding-block:42px }
+      h2 { margin-bottom:18px; font-size:32px }
+      .split { grid-template-columns:1fr; gap:45px }
+      .project-group small { display:inline; margin-right:5px }
+    }
+    @media(max-width:724px) {
+      .wrap { width:88% }
+      .hero { display:flex; flex-direction:column; align-items:start; padding:43px 0 14px }
+      .figure { position:static; transform:none; width:110%; max-width:460px; margin:8px 0 0; align-self:center }
+      .identity { width:100% }
+      .intro { min-height:26px }
+      .contact { gap:11px; font-size:15px }
+      .contact dt { width:101px; gap:10px; font-size:13px }
+      .contact a { font-size:16px }
+      .actions { margin-top:26px; gap:10px }
+      .btn { height:46px; font-size:14px; padding:0 14px; gap:7px }
+      .brand { font-size:17px; gap:7px }
+      .brand svg { width:29px }
+      h1 { font-size:58px }
+      .skills dd span { padding:6px 9px; font-size:13px }
+      .skills dd { gap:7px }
+      .interest-list { display:grid; grid-template-columns:1fr 1fr; gap:19px }
+      .interest-list li { font-size:15px }
+      .project-list a { font-size:14px; gap:7px; padding:9px 10px }
+      .record h3 { font-size:17px }
+      .record p { font-size:14px }
+    }
+    @media(max-width:365px) {
+      .role { font-size:11px; letter-spacing:.4px }
+      .btn { padding:0 10px }
+      .github .icon:last-child { display:none }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      html { scroll-behavior:auto }
+      .packet { animation:none }
+      .btn { transition:none }
+    }
+  </style>
+  <style media="print">
+    @page { size:A4; margin:14mm 16mm }
+    :root,:root[data-theme] { color-scheme:light; --ink:#111e36; --paper:white; --body:#243449; --blue:#205de5; --muted:#435574; --edge:#d0dcec }
+    body { font-size:10pt }
+    header,footer,.figure,.role::before,.download,.icon,.record>svg,.mark,h1::after,h2 span::after { display:none }
+    .wrap,.identity { width:100% }
+    #about { background:none }
+    .hero { display:block; padding:0 0 4mm }
+    h1 { font-size:26pt; margin:1mm 0 3mm }
+    .role { font-size:10pt }
+    .intro { min-height:0 }
+    .contact { display:grid; grid-template-columns:48% 52%; gap:2mm 0 }
+    .contact dt { width:19mm }
+    .contact,.contact dt,.contact a,.project-list a,.record p,.interest-list li { font-size:10pt }
+    .actions { margin-top:2mm }
+    .github { display:block; height:auto; padding:0; border:0; font:10pt/1.4 Arial; color:var(--blue) }
+    .github::after { content:'  /  github.com/ELSAPHABA' }
+    .block { padding:5mm 0; break-inside:avoid }
+    h2 { font-size:14pt; margin:0 0 3mm; letter-spacing:-.3pt; color:var(--blue) }
+    h2::after { display:none }
+    .skills>div,.project-group { display:grid; grid-template-columns:31% 1fr; gap:0; padding:1mm 0; border:none!important }
+    .skills dt,.project-group h3,.record h3 { font-size:10pt; padding:0 }
+    .skills dd,.project-list { gap:1mm 3mm }
+    .skills dd span { padding:0; font-size:9.5pt; font-weight:400; background:none }
+    .record+.record { margin-top:2mm }
+    .split { display:grid; grid-template-columns:44% 1fr; gap:3% }
+    .project-list a { padding:0; border:none; color:var(--blue) }
+    .project-group small { font:8pt/1.3 Arial }
+    .interest-list { display:flex; gap:8mm }
+  </style>
+</head>
+<body>
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="layers" viewBox="0 0 36 36" fill="currentColor">
+      <path d="M18 1 35 10 18 19 1 10zM1 17.8l4.7-2.5L18 22l12.3-6.7 4.7 2.5-17 9zM1 25.6l4.7-2.5L18 29.8l12.3-6.7 4.7 2.5-17 9z"/>
+    </symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9.2 9.2 0 1 0 10 10Z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 14h.2m4 0h.2m4 0h.2M8 17h.2m4 0h.2"/></symbol>
+    <symbol id="phone" viewBox="0 0 24 24"><path d="M6 3H4q-2 0-1.6 3A18 18 0 0 0 18 21.6q3 .4 3-1.6v-3q0-1.2-1.2-1.6l-3.5-1q-1-.3-1.6.4l-1.5 1.4a15 15 0 0 1-5.4-5.4l1.4-1.5q.7-.6.4-1.6l-1-3.5Q8.2 3 7 3Z"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="m3 7 9 6 9-6"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-6 10-8 12-2-2-8-7-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+    <symbol id="gh" viewBox="0 0 24 24"><path d="M12 0a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.4-5.5-6 0-1.3.5-2.4 1.3-3.2-.1-.3-.6-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.6.2 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.7-5.5 6 .5.4.8 1.1.8 2.2v3.4c0 .3.2.7.8.6A12 12 0 0 0 12 0Z"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14-4 18"/></symbol>
+    <symbol id="web" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M6 6.5h.1m3 0h.1m-3 6 2 2-2 2m5 0h5"/></symbol>
+    <symbol id="db" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8.5" ry="3.5"/><path d="M3.5 6v12a8.5 3.5 0 0 0 17 0V6m-17 6a8.5 3.5 0 0 0 17 0"/></symbol>
+    <symbol id="cloud" viewBox="0 0 24 24"><path d="M7 19a5 5 0 1 1 .5-10 7 7 0 0 1 13.5 2A4.3 4.3 0 0 1 18 19Z"/></symbol>
+    <symbol id="iot" viewBox="0 0 24 24"><path d="M2 9q10-10 20 0M5 13q7-7 14 0M8 17q4-4 8 0"/><circle cx="12" cy="20" r=".8"/></symbol>
+    <symbol id="chip" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></symbol>
+    <symbol id="server" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M6 6.5h.5M6 17.5h.5M12 6.5h6M12 17.5h6"/></symbol>
+    <symbol id="award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="7"/><path d="m8 15-1 7 5-3 5 3-1-7M9 9l2 2 4-4"/></symbol>
+    <symbol id="school" viewBox="0 0 24 24"><path d="m1 9 11-5 11 5-11 5zM5 11v6q7 5 14 0v-6m3-1v7"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></symbol>
+    <symbol id="bolt" viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-12h-7z"/></symbol>
+    <symbol id="shield" viewBox="0 0 24 24"><path d="m12 2 9 4q0 12-9 16Q3 18 3 6Z"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap top">
+      <a class="brand" href="#about"><svg aria-hidden="true"><use href="#layers"/></svg>ELSAPHABA</a>
+      <nav id="sections" aria-label="포트폴리오 목차">
+        <a href="#about" aria-current="location">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#certificate">Certificate</a>
+        <a href="#education">Education</a>
+        <a href="#projects">Projects</a>
+        <a href="#interests">Interests</a>
+      </nav>
+      <div class="tools">
+        <button id="theme" class="round" aria-label="테마 전환">
+          <svg class="icon moon"><use href="#moon"/></svg><svg class="icon sun"><use href="#sun"/></svg>
+        </button>
+        <button id="menu" class="round" aria-label="목차" aria-controls="sections" aria-expanded="false">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section id="about" aria-label="About">
+      <div class="wrap hero">
+        <div class="identity">
+          <p class="role">Backend &amp; Cloud Developer</p>
+          <h1>홍석현</h1>
+          <!-- 자기소개를 아래 문단에 입력하세요. -->
+          <p class="intro"></p>
+          <dl class="contact">
+            <div><dt><svg class="icon"><use href="#calendar"/></svg>생년월일</dt><dd><time datetime="2000-07-30">2000년 7월 30일</time></dd></div>
+            <div><dt><svg class="icon"><use href="#phone"/></svg>연락처</dt><dd><a href="tel:01086192832">010-8619-2832</a></dd></div>
+            <div><dt><svg class="icon"><use href="#mail"/></svg>이메일</dt><dd><a href="mailto:sb07907@naver.com">sb07907@naver.com</a></dd></div>
+            <div><dt><svg class="icon"><use href="#pin"/></svg>주소</dt><dd>서울특별시 금천구 독산동</dd></div>
+          </dl>
+          <div class="actions">
+            <a class="btn github" href="https://github.com/ELSAPHABA" target="_blank" rel="noopener noreferrer">
+              <svg class="icon"><use href="#gh"/></svg>GitHub<svg class="icon"><use href="#arrow"/></svg>
+            </a>
+            <button class="btn download" id="pdf"><svg class="icon"><use href="#save"/></svg>PDF로 다운로드</button>
+          </div>
+        </div>
+        <!-- Isometric infrastructure drawing. All symbols are local to this page. -->
+        <svg class="figure" viewBox="0 0 680 500" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="mesh" width="80" height="40" patternUnits="userSpaceOnUse">
+              <path d="m0 0 80 40m0-40L0 40" stroke="var(--grid)" stroke-width=".65" opacity=".42"/>
+              <circle cx="40" cy="20" r="1.35" fill="var(--grid)"/>
+            </pattern>
+            <radialGradient id="falloff"><stop offset=".32" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+            <mask id="fade"><ellipse cx="340" cy="260" rx="360" ry="250" fill="url(#falloff)"/></mask>
+            <linearGradient id="ice" x2=".3" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e5f0ff"/></linearGradient>
+            <linearGradient id="edge">
+              <stop stop-color="#a2c4ff"/><stop offset=".47" stop-color="#d6e8ff"/><stop offset=".52" stop-color="#95b8fb"/><stop offset="1" stop-color="#6e9ef6"/>
+            </linearGradient>
+            <linearGradient id="lid" x2=".9" y2=".6"><stop stop-color="#8ac8ff"/><stop offset=".55" stop-color="#448aff"/><stop offset="1" stop-color="#2864f6"/></linearGradient>
+            <linearGradient id="case"><stop stop-color="#2862e8"/><stop offset=".08" stop-color="#428bff"/><stop offset=".48" stop-color="#276cff"/><stop offset=".52" stop-color="#164ddc"/><stop offset="1" stop-color="#113da9"/></linearGradient>
+            <linearGradient id="disk"><stop stop-color="#83abef"/><stop offset=".16" stop-color="#d7eaff"/><stop offset=".35" stop-color="white"/><stop offset=".7" stop-color="#e2efff"/><stop offset="1" stop-color="#97b9fb"/></linearGradient>
+            <linearGradient id="screen" x2=".75" y2="1"><stop stop-color="#284b92"/><stop offset="1" stop-color="#0d2059"/></linearGradient>
+            <filter id="soft" x="-50%" y="-80%" width="200%" height="300%"><feGaussianBlur stdDeviation="10"/></filter>
+            <g id="base">
+              <path d="M-140 17 0-52 140 17 0 90Z" fill="#1b51c4" opacity=".22" filter="url(#soft)"/>
+              <path d="M-140 0v13q0 5 8 9L-10 83q10 5 20 0l122-61q8-4 8-9V0" fill="url(#edge)" stroke="#759fe8"/>
+              <path d="M-132-7-10-68q10-5 20 0l122 61q16 7 0 14L10 68q-10 5-20 0L-132 7q-16-7 0-14Z" fill="url(#ice)" stroke="#96bafe" stroke-width="1.2"/>
+              <path d="M-126 0 0-63 126 0 0 63Z" fill="none" stroke="#ccddff"/>
+            </g>
+            <g id="rack">
+              <path d="M-100 27 0-22 100 27V49L0 99-100 49Z" fill="#0e36a1"/>
+              <path d="M-110 0v33q0 6 8 10l93 46.5q9 4.5 18 0L102 43q8-4 8-10V0Z" fill="url(#case)" stroke="#2452cc"/>
+              <path d="M-102-7-9-53.5q9-4.5 18 0L102-7q16 7 0 14L9 53.5q-9 4.5-18 0L-102 7q-16-7 0-14Z" fill="url(#lid)" stroke="#a4d5ff" stroke-width="1.4"/>
+              <g transform="translate(-96 20) skewY(26.565)">
+                <rect width="49" height="10" rx="4" fill="#164ab9"/>
+                <path d="M5 5h35" stroke="#92d8ff" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="69" cy="5" r="3.5" fill="#72f9f0"/><circle cx="81" cy="5" r="3.5" fill="#fff"/>
+              </g>
+              <g transform="translate(15 59) skewY(-26.565)">
+                <path d="M0 0v14M6 0v14M12 0v14M18 0v14M24 0v14M30 0v14M36 0v14M42 0v14M48 0v14M54 0v14" stroke="#0b339a" stroke-linecap="round" stroke-width="2.8"/>
+                <rect x="69" y="4" width="12" height="6" rx="2" fill="#6fafff"/>
+              </g>
+            </g>
+            <g id="storage">
+              <path d="M-45 0v17a45 21 0 0 0 90 0V0" fill="url(#disk)" stroke="#83acf5"/>
+              <ellipse rx="45" ry="21" fill="url(#ice)" stroke="#81a9ed"/>
+              <path d="M-43 18v6a43 20 0 0 0 86 0v-6a43 20 0 0 1-86 0" fill="url(#case)"/>
+              <circle cx="22" cy="27" r="2" fill="#306bec"/><circle cx="29" cy="25" r="2" fill="#306bec"/>
+            </g>
+            <path id="vapor" d="M-47 23c-34 0-37-48-6-54 3-21 19-34 36-32 20-37 72-28 74 13C93-49 97 23 58 23Z"/>
+            <g id="node" fill="var(--wire)" stroke="var(--wire)" stroke-width="1.5"><ellipse rx="6" ry="3.5" fill="var(--paper)"/><ellipse rx="2" ry="1" fill="var(--wire)"/></g>
+            <g id="cube"><path d="M-12-6 0-12l12 6L0 0Z" fill="#9dccff"/><path d="M-12-6 0 0v14l-12-6Z" fill="#568fff"/><path d="m12-6-12 6v14l12-6Z" fill="#235deb"/></g>
+            <path id="lines" d="m127 348 110 55 99-49m-2 4 103 52 105-52M120 323l-46-23 136-68 97 49m247 49 64-32-114-57-126 63M336 254l-161-81 0-48m329 116 42-21v-78"/>
+          </defs>
+          <path fill="url(#mesh)" mask="url(#fade)" d="M0 0h680v500H0z"/>
+          <g fill="none" stroke="var(--grid)" stroke-width="1.1">
+            <path d="m35 224 73 36m-12-110 95 47m214-80 149 75m-184 248 66-33m-87 59 117-58m-306 14 85-42M60 370l-18 9m490 41 93-46M191 85l83 41"/>
+            <path d="M107 180v-14m-7 7h14m171-96V63m-7 7h14m317 132v-14m-7 7h14M298 438v-14m-7 7h14m201 5v-14m-7 7h14"/>
+          </g>
+          <g class="network">
+            <use href="#lines"/><use href="#lines" class="packet"/>
+            <path d="M218 316 107 260v-45M370 219l49-24v-68m113 124 70-35m-275 145v30l-52 26" stroke-dasharray="4 5" opacity=".72" stroke-width="1.4"/>
+          </g>
+          <use href="#node" x="74" y="300"/><use href="#node" x="237" y="403"/><use href="#node" x="437" y="410"/><use href="#node" x="618" y="298"/>
+          <use href="#cube" x="175" y="125"/><use href="#cube" transform="translate(107 214) scale(.58)"/>
+          <use href="#cube" transform="translate(602 216) scale(.68)"/>
+          <use href="#cube" transform="translate(261 424) scale(.72)"/>
+          <g transform="translate(546 142) skewY(-20)">
+            <use href="#vapor" transform="translate(-15 -13)" fill="url(#ice)" stroke="#88adef" stroke-width="1.4"/>
+            <path d="M-73-51q-18 22-4 47l17 20L51-39l24-1-18-20-30-32Z" fill="url(#edge)"/>
+            <use href="#vapor" fill="url(#ice)" stroke="#8cb2fc" stroke-width="1.4"/>
+            <path d="M-63-20q-10 19 10 33" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+          </g>
+          <g transform="translate(331 309)">
+            <use href="#base"/>
+            <path d="m-110 1 109 54 110-54" fill="none" stroke="#285de9" stroke-width="16" filter="url(#soft)" opacity=".6"/>
+            <use href="#rack" y="-49"/><use href="#rack" y="-98"/><use href="#rack" y="-147"/>
+            <use href="#layers" x="-32" y="-178" width="64" height="64" color="#fff"/>
+          </g>
+          <g transform="translate(134 346)">
+            <use href="#base" transform="scale(.58)"/>
+            <ellipse rx="44" ry="24" fill="#1a57cc" filter="url(#soft)" opacity=".42"/>
+            <use href="#storage" y="-41"/><use href="#storage" y="-66"/><use href="#storage" y="-91"/>
+            <ellipse cy="-91" rx="37" ry="16" fill="#e1edff" stroke="#bed7ff"/>
+          </g>
+          <g transform="translate(532 348)">
+            <use href="#base" transform="scale(.61)"/>
+            <ellipse rx="43" ry="14" fill="#103fbf" filter="url(#soft)" opacity=".46"/>
+            <g transform="skewY(-26.565) translate(-47 -92)">
+              <rect x="-8" y="-8" width="100" height="81" rx="8" fill="#709ef3" stroke="#346ddd"/>
+              <path d="M-5 71 3 79 97 2l-8-9Z" fill="#326be0"/>
+              <rect width="100" height="81" rx="8" fill="url(#screen)" stroke="#5988ed" stroke-width="2"/>
+              <path d="M1 18h98" stroke="#5782d3"/>
+              <circle cx="11" cy="9" r="2.6" fill="white"/><circle cx="20" cy="9" r="2.6" fill="#8abaff"/><circle cx="29" cy="9" r="2.6" fill="#4e8efa"/>
+              <path d="m19 33 13 11-13 11m22 0h19" stroke="#f5fbff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </section>
+    <div class="wrap details">
+      <section id="skills" class="block">
+        <h2><span>Skills</span></h2>
+        <dl class="skills">
+          <div>
+            <dt><svg class="icon" aria-hidden="true"><use href="#code"/></svg>Languages</dt>
+            <dd>
+              <span><svg aria-hidden="true" class="mark" viewBox="0 0 20 20"><path fill="#517bbf" d="M10 0 19 5v10l-9 5-9-5V5Z"/><path d="M14 7a5 5 0 1 0 0 6" fill="none" stroke="white" stroke-width="2.5"/></svg>C</span>
+              <span><svg aria-hidden="true" class="mark" viewBox="0 0 20 20"><path fill="#3475a9" d="M5 2q5-3 10 0v5q0 3-3 3H8q-4 0-4 5Q-1 15 1 6h9V5H5Z"/><path fill="#efb91d" d="M15 18q-5 3-10 0v-5q0-2 3-2h4q4 0 4-6 5 0 3 9h-9v1h5Z"/><circle cx="8" cy="3" r="1" fill="white"/><circle cx="12" cy="17" r="1" fill="white"/></svg>Python</span>
+              <span><svg aria-hidden="true" class="mark" viewBox="0 0 20 20"><path d="M11 0C14 4 4 4 10 10M14 4Q8 7 12 10" stroke="#ef6323" fill="none" stroke-width="1.5"/><path d="M4 10q-5 3 11 2 5-3 1 2M5 14q2 2 8 1M3 17q3 3 14 0" fill="none" stroke="#2e80b4" stroke-width="1.6"/></svg>Java</span>
+              <span><svg aria-hidden="true" class="mark" viewBox="0 0 20 20"><rect width="20" height="20" rx="2" fill="#f6d538"/><path fill="none" stroke="#151515" stroke-width="2" d="M8 8v7q0 4-5 1M18 10c-4-5-9 1-3 3s1 7-4 3"/></svg>JavaScript</span>
+              <span><svg aria-hidden="true" class="mark" viewBox="0 0 20 20"><rect width="20" height="20" rx="2" fill="#3178c6"/><path fill="none" stroke="white" stroke-width="2" d="M2 9h8m-4 0v9M18 10c-4-5-9 1-3 3s1 7-4 3"/></svg>TypeScript</span>
+              <span><svg aria-hidden="true" class="mark" viewBox="0 0 20 20"><rect x="0" y="2" width="20" height="16" rx="3" fill="#26374b"/><path d="m4 6 4 4-4 4m6 0h6" fill="none" stroke="#91ecb4" stroke-width="2"/></svg>Bash</span>
+            </dd>
+          </div>
+          <div>
+            <dt><svg class="icon" aria-hidden="true"><use href="#web"/></svg>Frontend &amp; Backend</dt>
+            <dd>
+              <span><svg aria-hidden="true" class="mark" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#009688"/><path d="M11 2 4 11h5l-1 7 8-10h-6Z" fill="white"/></svg>FastAPI</span>
+              <span><svg aria-hidden="true" class="mark" viewBox="0 0 20 20"><path d="M1 16 9 3h3l7 13h-4L10 7l-5 9zm6 0 3-5 3 5z" fill="#cc3434"/></svg>SQLAlchemy</span>
+              <span><svg aria-hidden="true" class="mark" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#101522"/><path d="M6 14V6l10 12M14 6v6" stroke="white" stroke-width="1.6" fill="none"/></svg>Next.js</span>
+              <span><svg aria-hidden="true" class="mark" viewBox="0 0 20 20"><path fill="#55a145" d="m10 0 9 5v10l-9 5-9-5V5Z"/><path fill="#39833b" d="m1 5 18 10-9 5z"/><path fill="#83c94e" d="m1 5 18 10V5Z"/></svg>Node.js</span>
+            </dd>
+          </div>
+          <div>
+            <dt><svg class="icon" aria-hidden="true"><use href="#db"/></svg>Database</dt>
+            <dd>
+              <span><svg aria-hidden="true" class="mark" viewBox="0 0 20 20"><g fill="#31688b"><ellipse cx="10" cy="4" rx="8" ry="3"/><path d="M2 6q8 5 16 0v5q-8 5-16 0zm0 7q8 5 16 0v4q-8 5-16 0Z"/></g></svg>PostgreSQL</span>
+              <span><svg aria-hidden="true" class="mark" viewBox="0 0 20 20"><g fill="#1384a6"><ellipse cx="10" cy="4" rx="8" ry="3"/><path d="M2 6q8 5 16 0v5q-8 5-16 0zm0 7q8 5 16 0v4q-8 5-16 0Z"/></g></svg>MySQL</span>
+              <span><svg aria-hidden="true" class="mark" viewBox="0 0 20 20"><path fill="#19a656" d="M10 0Q0 10 10 19 20 10 10 0"/><path d="M10 7v13" stroke="#176745"/></svg>MongoDB</span>
+              <span><svg aria-hidden="true" class="mark" viewBox="0 0 20 20"><path d="m1 13 9 4 9-4M1 9l9 4 9-4" fill="none" stroke="#c32627" stroke-width="3"/><path fill="#ef4337" d="m0 5 10-4 10 4-10 4Z"/></svg>Redis</span>
+              <span><svg aria-hidden="true" class="mark" viewBox="0 0 20 20"><path d="M18 7A7 7 0 1 1 12 2M2 7v11h11" stroke="#278ac5" fill="none" stroke-width="2.5"/></svg>OpenSearch</span>
+            </dd>
+          </div>
+          <div>
+            <dt><svg class="icon" aria-hidden="true"><use href="#cloud"/></svg>DevOps &amp; Cloud</dt>
+            <dd>
+              <span><svg aria-hidden="true" class="mark" viewBox="0 0 20 20"><path fill="#ed9415" d="M10 0 19 5v10l-9 5-9-5V5Z"/><path d="m1 5 9 5 9-5M10 10v10" stroke="white" fill="none"/></svg>AWS (EC2, ECS, S3, SQS, Bedrock)</span>
+              <span><svg aria-hidden="true" class="mark" viewBox="0 0 20 20"><path fill="#ed9415" d="M10 0 19 5v10l-9 5-9-5V5Z"/><path d="m1 5 9 5 9-5M10 10v10" stroke="white" fill="none"/></svg>AWS CDK</span>
+              <span><svg aria-hidden="true" class="mark" viewBox="0 0 20 20"><path fill="#1689ed" d="M0 10h15l3-4 2 4-3 2Q9 24 0 10M1 9V6h3v3zm4 0V6h3v3zm4 0V6h3v3zM5 5V2h3v3zm4 0V2h3v3z"/></svg>Docker</span>
+              <span><svg aria-hidden="true" class="mark" viewBox="0 0 20 20"><g stroke="#3383f3" stroke-width="1.8" fill="none"><circle cx="5" cy="5" r="4"/><circle cx="15" cy="15" r="4"/><path d="M5 9v6h6M3 5l2 1 2-3"/></g></svg>GitHub Actions</span>
+            </dd>
+          </div>
+          <div>
+            <dt><svg class="icon" aria-hidden="true"><use href="#iot"/></svg>IoT</dt>
+            <dd>
+              <span><svg aria-hidden="true" class="mark" viewBox="0 0 20 20"><path fill="#23a7e8" d="M0 10 10 0 20 10v9H0Z"/><path d="M10 19V6m-5 5 5 4 5-4" stroke="white" stroke-width="2" fill="none"/></svg>Home Assistant</span>
+            </dd>
+          </div>
+          <div>
+            <dt><svg class="icon" aria-hidden="true"><use href="#chip"/></svg>Hardware</dt>
+            <dd>
+              <span>ATmega</span>
+              <span>ESP32</span>
+              <span>Raspberry Pi</span>
+            </dd>
+          </div>
+          <div>
+            <dt><svg class="icon" aria-hidden="true"><use href="#server"/></svg>Virtualization</dt>
+            <dd>
+              <span>VMware</span>
+              <span>VirtualBox</span>
+              <span>ESXi</span>
+              <span>Proxmox</span>
+            </dd>
+          </div>
+        </dl>
+      </section>
+      <div class="block split">
+        <section id="certificate">
+          <h2><span>Certificate</span></h2>
+          <div class="record">
+            <svg class="icon" aria-hidden="true"><use href="#award"/></svg>
+            <div><h3>AWS-SAA</h3><p>AWS Certified Solutions Architect – Associate</p></div>
+          </div>
+        </section>
+        <section id="education">
+          <h2><span>Education</span></h2>
+          <div class="record">
+            <svg class="icon" aria-hidden="true"><use href="#school"/></svg>
+            <div><h3>명지대학교</h3><p>전자공학과 전공 · ICT인공지능 융합전공</p></div>
+          </div>
+          <div class="record">
+            <svg class="icon" aria-hidden="true"><use href="#cloud"/></svg>
+            <div><h3>AWS AI School 2기</h3><p>K-Digital 훈련 과정</p></div>
+          </div>
+        </section>
+      </div>
+      <section id="projects" class="block">
+        <h2><span>Projects</span></h2>
+        <div class="project-group">
+          <div><h3>Platform Projects</h3></div>
+          <div class="project-list">
+            <a href="https://github.com/ELSAPHABA/DocSuri" target="_blank" rel="noopener noreferrer">DocSuri<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a href="https://github.com/ELSAPHABA/Auto-Axe" target="_blank" rel="noopener noreferrer">Auto-Axe<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a href="https://github.com/ELSAPHABA/KnowY" target="_blank" rel="noopener noreferrer" title="비공개 저장소" aria-label="KnowY (비공개 저장소)"><svg class="icon lock" aria-hidden="true"><use href="#lock"/></svg>KnowY<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a href="https://github.com/ELSAPHABA/DocVue" target="_blank" rel="noopener noreferrer">DocVue<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+        </div>
+        <div class="project-group">
+          <div><h3>Scraping Projects</h3><small>Powered by BeautifulSoup, Scrapling</small></div>
+          <div class="project-list">
+            <a href="https://github.com/ELSAPHABA/DCinside-Scraper" target="_blank" rel="noopener noreferrer">DCinside<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a href="https://github.com/ELSAPHABA/FMKorea-Scraper-Scrapling" target="_blank" rel="noopener noreferrer">FMKorea<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a href="https://github.com/ELSAPHABA/11mazon_CherryPicker_Telegram_Bot" target="_blank" rel="noopener noreferrer">11mazon<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a href="https://github.com/ELSAPHABA/X-Markdown-Scraper" target="_blank" rel="noopener noreferrer" title="비공개 저장소" aria-label="X (비공개 저장소)"><svg class="icon lock" aria-hidden="true"><use href="#lock"/></svg>X<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a href="https://github.com/ELSAPHABA/Daangn_Donate_Hunter" target="_blank" rel="noopener noreferrer">Daangn<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a href="https://github.com/ELSAPHABA/5ch-Scraper" target="_blank" rel="noopener noreferrer">5ch<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a href="https://github.com/ELSAPHABA/YahooJPNews-Scraper" target="_blank" rel="noopener noreferrer">YahooJPNews<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+        </div>
+        <div class="project-group">
+          <div><h3>Mini Projects</h3></div>
+          <div class="project-list">
+            <a href="https://github.com/ELSAPHABA/Daangn_Donate_Hunter" target="_blank" rel="noopener noreferrer">Daangn Donate Hunter<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a href="https://github.com/ELSAPHABA/NewPost_Telegram_Notification_Bot" target="_blank" rel="noopener noreferrer">NewPost Notification Bot<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a href="https://github.com/ELSAPHABA/11mazon_CherryPicker_Telegram_Bot" target="_blank" rel="noopener noreferrer">11mazon_CherryPicker_Telegram_Bot<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+        </div>
+      </section>
+      <section class="block" id="interests">
+        <h2><span>Interests</span></h2>
+        <ul class="interest-list">
+          <li><svg class="icon" aria-hidden="true"><use href="#code"/></svg>스크래핑</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#bolt"/></svg>자동화</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#shield"/></svg>Anti-Detect</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#server"/></svg>서버호스팅</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+  <footer><div class="wrap"><span>© 홍석현</span><a href="#about">맨 위로 ↑</a></div></footer>
+  <script>
+    const $ = s => document.querySelector(s);
+    const all = s => Array.from(document.querySelectorAll(s));
+    const theme = $('#theme');
+    function showTheme(value) {
+      document.documentElement.dataset.theme = value;
+      theme.title = value === 'dark' ? '라이트 모드로 전환' : '다크 모드로 전환';
+      theme.setAttribute('aria-label', theme.title);
+    }
+    showTheme(preferredTheme());
+    systemTheme.addEventListener('change', () => showTheme(preferredTheme()));
+    theme.addEventListener('click', () => {
+      const value = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+      showTheme(value);
+      try { localStorage.setItem('portfolio-theme',value); } catch {}
+    });
 
+    const menu = $('#menu');
+    const nav = $('nav');
+    function setMenu(open) {
+      menu.setAttribute('aria-expanded', String(open));
+      nav.classList.toggle('open',open);
+    }
+    menu.addEventListener('click', () => {
+      setMenu(!nav.classList.contains('open'));
+      if (nav.classList.contains('open')) nav.querySelector('a').focus();
+    });
+    nav.addEventListener('focusout', e => {
+      if (e.relatedTarget && !nav.contains(e.relatedTarget) && !menu.contains(e.relatedTarget)) setMenu(false);
+    });
+    document.addEventListener('click', e => { if (!menu.contains(e.target)) setMenu(false); });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menu.focus(); }
+    });
+    const links = all('nav a');
+    const sections = links.map(a => $(a.hash));
+    function currentSection() {
+      const tops = sections.map(s => s.getBoundingClientRect().top);
+      const atEnd = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+      const anchor = links.findIndex(a => a.hash === location.hash);
+      const threshold = $('header').offsetHeight + 68;
+      let active = 0;
+      tops.forEach((y,i) => { if (y <= threshold && tops[active] !== y) active=i; });
+      if (atEnd) active = links.length-1;
+      if (anchor >= 0 && (tops[anchor] === tops[active] || (atEnd && tops[anchor] > 0))) active = anchor;
+      links.forEach((link,i) => {
+        if (i === active) link.setAttribute('aria-current','location');
+        else link.removeAttribute('aria-current');
+      });
+    }
+    for (const type of ['scroll','resize','hashchange','load']) window.addEventListener(type,currentSection,{passive:true});
+
+    // Keep the A4 output and the on-screen content in sync.
+    function readResume() {
+      const label = node => node.textContent.trim();
+      const link = node => ({name:label(node),url:node.href,private:node.hasAttribute('title')});
+      return {
+        name:label($('h1')),role:label($('.role')),github:$('.github').href,
+        contact:all('.contact div').map(row => [label(row.firstElementChild),label(row.lastElementChild),row.querySelector('a')?.href]),
+        skills:all('.skills > div').map(row => [label(row.firstElementChild),Array.from(row.querySelectorAll('span'),label)]),
+        records:all('.record').map(row => [label(row.querySelector('h3')), label(row.querySelector('p'))]),
+        groups:all('.project-group').map(group => [label(group.querySelector('h3')),Array.from(group.querySelectorAll('a'),link)]),
+        interests:all('.interest-list li').map(label)
+      };
+    }
+    // A small, offline PDF writer. Standard Latin fonts and a ToUnicode map
+    // keep names and links searchable, including on readers without Korean fonts.
+    function resumePDF(data) {
+      const objects = ['','']; // Reserve catalog and page tree.
+      const add = body => objects.push(body) + ' 0 R';
+      const stream = body => add('<< /Length '+body.length+' >>\nstream\n'+body+'\nendstream');
+      const hex = (num,len=2) => num.toString(16).padStart(len,'0');
+      const literal = s => '('+s.replace(/[()\\]/g,'\\$&')+')';
+      const glyphs = new Map();
+      const canvas = document.createElement('canvas');
+      canvas.width = canvas.height = 160;
+      const ctx = canvas.getContext('2d',{willReadFrequently:true});
+
+      // Store only used Hangul glyphs, as 1-bit masks at 128 pixels/em.
+      function hangul(char) {
+        if (glyphs.has(char)) return glyphs.get(char).id;
+        const id = hex(glyphs.size+1);
+        ctx.clearRect(0,0,160,160);
+        ctx.font = '500 128px "Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR",sans-serif';
+        ctx.fillText(char,16,128);
+        const pixels = ctx.getImageData(0,0,160,160).data;
+        let bits = '';
+        for (let i=3; i<pixels.length; i+=32) {
+          let byte = 0;
+          for (let j=0; j<8; j++) byte = (byte<<1) | (pixels[i+4*j]>=128 ? 1 : 0);
+          bits += hex(byte);
+        }
+        const ref = stream('1000 0 -125 -250 1125 1000 d1\nq 1250 0 0 1250 -125 -250 cm\n'+
+          'BI /W 160 /H 160 /IM true /BPC 1 /D [1 0] /F /AHx ID\n'+bits+'>\nEI\nQ');
+        glyphs.set(char,{id,ref,unicode:hex(char.charCodeAt(0),4)});
+        return id;
+      }
+      function koreanFont() {
+        const chars = [...glyphs.values()];
+        const map = stream('/CIDInit /ProcSet findresource begin\n12 dict begin\nbegincmap\n'+
+          '/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def\n'+
+          '/CMapName /Hangul-UCS def\n/CMapType 2 def\n1 begincodespacerange\n<00> <ff>\nendcodespacerange\n'+
+          chars.length+' beginbfchar\n'+chars.map(g=>'<'+g.id+'> <'+g.unicode+'>').join('\n')+
+          '\nendbfchar\nendcmap\nCMapName currentdict /CMap defineresource pop\nend end');
+        return add('<< /Type /Font /Subtype /Type3 /FontBBox [-125 -250 1125 1000] /FontMatrix [.001 0 0 .001 0 0] '+
+          '/CharProcs << '+chars.map(g=>'/g'+g.id+' '+g.ref).join(' ')+' >> /Encoding << /Type /Encoding /Differences [1 '+
+          chars.map(g=>'/g'+g.id).join(' ')+'] >> /FirstChar 1 /LastChar '+chars.length+
+          ' /Widths ['+chars.map(()=>1000).join(' ')+'] /Resources << >> /ToUnicode '+map+' >>');
+      }
+      const ink = '.06 .12 .22', gray = '.28 .35 .45', blue = '.09 .32 .78';
+      const ops = [], annotations = [];
+      function write(value,x,y,size=10,color=ink,bold=false,url) {
+        const text = value.replace(/[–—]/g,'-').replace(/·/g,'/');
+        const parts = text.match(/[ -~]+|[^ -~]+/g);
+        let width = 0;
+        ops.push('BT '+color+' rg '+x+' '+(842-y)+' Td');
+        for (const part of parts) {
+          if (part.charCodeAt(0) > 126) {
+            ops.push('/K '+size+' Tf <'+Array.from(part,hangul).join('')+'> Tj');
+            width += part.length*size;
+          } else {
+            ctx.font = (bold?'bold ':'')+'100px Arial,sans-serif';
+            width += ctx.measureText(part).width*size/100;
+            ops.push((bold?'/B ':'/R ')+size+' Tf '+literal(part)+' Tj');
+          }
+        }
+        ops.push('ET');
+        if (url) {
+          const box = [x-1,839-y,x+Math.ceil(width)+2,842-y+size].join(' ');
+          annotations.push(add('<< /Type /Annot /Subtype /Link /Rect ['+box+'] /Border [0 0 0] /A << /S /URI /URI '+literal(url)+' >> >>'));
+        }
+        return width;
+      }
+      function heading(title,y) {
+        write(title,42,y,15,ink,true);
+        ops.push('.8 .85 .92 RG .65 w 42 '+(833-y)+' m 553 '+(833-y)+' l S');
+      }
+      ops.push(blue+' rg 42 802 32 3 re f');
+      write(data.role.toUpperCase(),42,62,10,blue,true);
+      write(data.name,42,101,30);
+      write(data.github.replace('https://',''),42,126,11,blue,true,data.github);
+      data.contact.forEach(([label,value,url],i) => {
+        write(label,346,61+i*21,9.5,gray);
+        write(value,401,61+i*21,10,ink,false,url);
+      });
+      heading('Skills',172);
+      data.skills.forEach(([category,names],i) => {
+        write(category,42,203+i*21,10,gray,true);
+        write(names.join('   /   '),174,203+i*21,9.7);
+      });
+      heading('Certificate',368);
+      write(data.records[0][0],42,400,10.5,gray,true);
+      write(data.records[0][1],174,400,10.5);
+      heading('Education',440);
+      data.records.slice(1).forEach(([name,detail],i) => {
+        write(name,42,472+24*i,10.5,ink,true);
+        write(detail,174,472+24*i,10.5);
+      });
+      heading('Projects',538);
+      data.groups.forEach(([title,projects],i) => {
+        const y = 570+i*43;
+        write(title,42,y,10,gray,true);
+        if (i===1) write('BeautifulSoup / Scrapling',42,y+16,8.5,gray);
+        let x = 174, top = y;
+        projects.forEach((project,j) => {
+          if ((i===1 && j===4) || (i===2 && j===2)) { x=174; top+=19; }
+          x+=write(project.name+(project.private?' *':''),x,top,10.5,blue,true,project.url)+20;
+        });
+      });
+      write('* 비공개 저장소',174,702,9,gray);
+      heading('Interests',742);
+      write(data.interests.join('     /     '),42,776,11);
+      write('01   /   01',514,804,8,gray);
+
+      const regular = add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>');
+      const bold = add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>');
+      const fonts = '/R '+regular+' /B '+bold+' /K '+koreanFont();
+      const content = stream(ops.join('\n'));
+      const page = add('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << '+fonts+
+        ' >> >> /Contents '+content+' /Annots ['+annotations.join(' ')+'] >>');
+      objects[0] = '<< /Type /Catalog /Pages 2 0 R >>';
+      objects[1] = '<< /Type /Pages /Count 1 /Kids ['+page+'] >>';
+      let pdf = '%PDF-1.4\n';
+      const offsets = ['0000000000 65535 f '];
+      objects.forEach((obj,i) => {
+        offsets.push(String(pdf.length).padStart(10,'0')+' 00000 n ');
+        pdf+=(i+1)+' 0 obj\n'+obj+'\nendobj\n';
+      });
+      const xref = pdf.length;
+      pdf+='xref\n0 '+offsets.length+'\n'+offsets.join('\n')+'\ntrailer\n<< /Size '+offsets.length+
+        ' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF\n';
+      return new Blob([pdf], {type:'application/pdf'});
+    }
+    $('#pdf').addEventListener('click', () => {
+      try {
+        const data = readResume();
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(resumePDF(data));
+        a.download = data.name+'_이력서_포트폴리오.pdf';
+        document.body.append(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href),60000);
+      } catch (error) {
+        console.error(error);
+        window.print();
+      }
+    });
+  </script>
+</body>
+</html>
