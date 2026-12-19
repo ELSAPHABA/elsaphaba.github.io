@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="백엔드·클라우드 개발자 홍석현의 기술 스택, 학력, 자격증과 GitHub 프로젝트">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2044%2044%22%3E%3Crect%20width%3D%2244%22%20height%3D%2244%22%20rx%3D%2210%22%20fill%3D%22%23205de5%22%2F%3E%3Cpath%20fill%3D%22white%22%20transform%3D%22translate(4%204)%22%20d%3D%22M18%201%2035%2010%2018%2019%201%2010zM1%2017.8l4.7-2.5L18%2022l12.3-6.7%204.7%202.5-17%209zM1%2025.6l4.7-2.5L18%2029.8l12.3-6.7%204.7%202.5-17%209z%22%2F%3E%3C%2Fsvg%3E">
   <title>홍석현 | Backend &amp; Cloud Developer</title>
   <script>
     const systemTheme = matchMedia('(prefers-color-scheme: dark)');
@@ -147,15 +148,16 @@
     .stack li { padding:4px 8px; background:var(--wash); border-radius:4px }
     .project-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px }
     .project-actions .readme { margin-top:0 }
-    .readme,.presentation { display:inline-flex; align-items:center; align-self:start; margin-top:20px; gap:8px; font-size:13px;
+    .readme,.presentation,.server-image { display:inline-flex; align-items:center; align-self:start; margin-top:20px; gap:8px; font-size:13px;
       font-weight:600; color:var(--ink); border-radius:6px; padding:8px 12px; border:1px solid var(--edge) }
     .presentation { margin-top:0; color:var(--blue); background:var(--tint); border-color:transparent }
     .presentation:hover { border-color:currentColor }
-    .readme:hover { color:var(--blue); background:var(--tint) }
-    .readme .icon:last-child { width:14px; height:14px }
+    .server-image { margin-top:12px; color:var(--blue) }
+    .readme:hover,.server-image:hover { color:var(--blue); background:var(--tint) }
+    .readme .icon:last-child,.server-image .icon:last-child { width:14px; height:14px }
     .interest-list { gap:26px 50px }
     .interest-list li { display:flex; align-items:start; gap:14px }
-    .interest-list .icon { color:var(--blue); width:23px; height:23px; margin-top:2px }
+    .interest-list li > .icon { color:var(--blue); width:23px; height:23px; margin-top:2px }
     .interest-list h3 { font-size:17px }
     .interest-list p { margin-top:5px; font-size:15px; color:var(--muted); line-height:1.7; letter-spacing:-.25px }
     footer .wrap { justify-content:space-between; padding:28px 0; font:14px var(--mono); color:var(--muted) }
@@ -255,15 +257,16 @@
     .skills dd,.project-list { gap:1mm 3mm }
     .skills dd span { padding:0; font-size:9.5pt; font-weight:400; background:none }
     .record+.record { margin-top:2mm }
+    .record .date { margin-top:1mm; font-size:8pt; display:block }
     .split { display:grid; grid-template-columns:44% 1fr; gap:3% }
     .language-certs { margin:1mm 0 0; font-size:8pt }
-    .filters:not([hidden]),.overview,.stack,.readme,.project-actions,.interest-list p,.project h4 span,.group-head small { display:none }
+    .filters:not([hidden]),.overview,.stack,.readme,.project-actions,.server-image,.interest-list p,.project h4 span,.group-head small { display:none }
     .project-group,.project-group[hidden] { display:grid; margin:0!important }
     .group-head { margin:0 }
     .project-list,.interest-list { display:flex; flex-wrap:wrap }
     .project { padding:0; border:none; box-shadow:none }
     .project h4 { font-size:9pt; color:var(--blue); letter-spacing:0 }
-    .date { display:none }
+    .project .date { display:none }
     .interest-list { gap:8mm }
     .interest-list .icon { display:none }
   </style>
@@ -520,11 +523,11 @@
           <h2><span>Education</span></h2>
           <div class="record">
             <svg class="icon" aria-hidden="true"><use href="#school"/></svg>
-            <div><h3>명지대학교</h3><p>전자공학과 전공 · ICT인공지능 융합전공</p></div>
+            <div><h3>명지대학교</h3><div class="date"><time datetime="2019-03">2019.03</time>~<time datetime="2027-02">2027.02</time></div><p>전자공학과 전공 · ICT인공지능 융합전공</p></div>
           </div>
           <div class="record">
             <svg class="icon" aria-hidden="true"><use href="#cloud"/></svg>
-            <div><h3>AWS AI School 2기</h3><p>K-Digital 훈련 과정</p></div>
+            <div><h3>AWS AI School 2기</h3><div class="date"><time datetime="2025-12">2025.12</time>~<time datetime="2026-07">2026.07</time></div><p>K-Digital 훈련 과정</p></div>
           </div>
         </section>
       </div>
@@ -798,7 +801,18 @@
           <li><svg class="icon" aria-hidden="true"><use href="#code"/></svg><div><h3>Web Scraping</h3><p>비동기 데이터 수집, 브라우저 자동화, 스크래핑 파이프라인 설계</p></div></li>
           <li><svg class="icon" aria-hidden="true"><use href="#bolt"/></svg><div><h3>Automation</h3><p>이벤트 감시 및 알림 봇, 작업 자동화</p></div></li>
           <li><svg class="icon" aria-hidden="true"><use href="#mask"/></svg><div><h3>Anti-Detect</h3><p>CAPTCHA 우회, 스텔스 브라우징, 봇 탐지 회피</p></div></li>
-          <li><svg class="icon" aria-hidden="true"><use href="#server"/></svg><div><h3>Self-hosting</h3><p>홈 서버 운영 및 하드웨어, 네트워크 관리</p></div></li>
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="#server"/></svg>
+            <div>
+              <h3>Self-hosting</h3>
+              <p>홈 서버 운영 및 하드웨어, 네트워크 관리</p>
+              <a class="server-image" href="https://github.com/ELSAPHABA/elsaphaba.github.io/blob/main/My_Room_Server.jpg" target="_blank" rel="noopener noreferrer" aria-label="image · 홈 서버 사진을 GitHub에서 새 탭으로 열기">
+                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m3 17 5-5 4 4 5-6 4 5"/></svg>
+                image
+                <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+              </a>
+            </div>
+          </li>
         </ul>
       </section>
     </div>
@@ -880,7 +894,7 @@
         name:label($('h1')),role:label($('.role')),github:$('.github').href,
         contact:all('.contact div').map(row => [label(row.firstElementChild),label(row.lastElementChild),row.querySelector('a')?.href]),
         skills:all('.skills > div').map(row => [label(row.firstElementChild),Array.from(row.querySelectorAll('span'),label)]),
-        records:all('.record').map(row => [label(row.querySelector('h3')), label(row.querySelector('p'))]),
+        records:all('.record').map(row => [label(row.querySelector('h3')), label(row.querySelector('p')), row.querySelector('.date')?.textContent]),
         groups:all('.project-group').map(group => [label(group.querySelector('h3')),Array.from(group.querySelectorAll('article'),link)]),
         languages:label($('.language-certs')),
         interests:all('.interest-list h3').map(label)
@@ -980,9 +994,11 @@
       write(data.records[0][1],174,382,10.5);
       write(data.languages,42,399,8.5,gray);
       heading('Education',432);
-      data.records.slice(1).forEach(([name,detail],i) => {
-        write(name,42,462+23*i,10.5,ink,true);
-        write(detail,174,462+23*i,10.5);
+      data.records.slice(1).forEach(([name,detail,period],i) => {
+        const y = 457+29*i;
+        write(name,42,y,10.5,ink,true);
+        write(period,42,y+12,8.5,gray);
+        write(detail,174,y,10.5);
       });
       heading('Projects',522);
       const states = {
