@@ -129,10 +129,14 @@
       color:var(--ink); line-height:1.35; letter-spacing:-.6px }
     .project h4 a { min-width:0 }
     .project h4 a:hover { color:var(--blue) }
-    .private,.team,.progress { font:600 12px/1.5 Arial,sans-serif; letter-spacing:0; display:inline-flex; gap:4px; align-items:center }
+    .private,.team,.status { font:600 12px/1.5 Arial,sans-serif; letter-spacing:0; display:inline-flex; gap:4px; align-items:center }
     .private,.team { color:var(--muted) }
-    .progress { padding:3px 9px; border-radius:5px; color:var(--blue); background:var(--tint) }
-    .progress::before { content:''; width:6px; height:6px; background:currentColor; border-radius:50%; margin-right:2px }
+    .status { padding:3px 9px; border-radius:5px; color:var(--blue); background:var(--tint) }
+    .operation { color:#12683f; background:#e2f7eb }
+    .archived { color:#515d70; background:#edf0f4 }
+    [data-theme=dark] .operation { color:#7ee4ae; background:#113729 }
+    [data-theme=dark] .archived { color:#c0cad8; background:#293445 }
+    .status::before { content:''; width:6px; height:6px; background:currentColor; border-radius:50%; margin-right:2px }
     .date { color:var(--muted); font:13px/1.5 var(--mono); margin-top:6px }
     .overview { padding-block:18px 20px; flex:1; font-size:14px; line-height:1.7; letter-spacing:-.25px }
     .overview p { font-size:15px; font-weight:600; color:var(--ink); margin-bottom:9px }
@@ -532,13 +536,13 @@
           <button type="button" data-filter="Scraping" aria-pressed="false">Scraping</button>
           <button type="button" data-filter="Mini" aria-pressed="false">Mini</button>
         </div>
-        <!-- Dates use GitHub created_at in Asia/Seoul, except the 11mazon operating period. -->
+        <!-- Dates show creation months in Asia/Seoul, except for the DocSuri and 11mazon date ranges. -->
         <div class="project-group" data-group="Platform">
           <div class="group-head"><h3>Platform Projects</h3></div>
           <div class="project-list">
             <article class="project" data-short="DocSuri">
-              <h4><a href="https://github.com/ELSAPHABA/DocSuri" target="_blank" rel="noopener noreferrer">DocSuri</a> <span class="team">Team Project</span></h4>
-              <div class="date"><time datetime="2026-06-18">2026.06.18</time></div>
+              <h4><a href="https://github.com/ELSAPHABA/DocSuri" target="_blank" rel="noopener noreferrer">DocSuri</a> <span class="team">Team Project</span> <span class="status archived" lang="en">Archived</span></h4>
+              <div class="date"><time datetime="2026-06">2026.06</time>~<time datetime="2026-07">2026.07</time></div>
               <div class="overview">
                 <p>AI·머신러닝 연구자를 위한 arXiv 논문 검색 서비스</p>
                 <ul>
@@ -557,8 +561,8 @@
               </div>
             </article>
             <article class="project" data-short="Auto-Axe">
-              <h4><a href="https://github.com/ELSAPHABA/Auto-Axe" target="_blank" rel="noopener noreferrer">Auto-Axe</a> <span class="progress" lang="en">In Progress</span></h4>
-              <div class="date"><time datetime="2026-10-20">2026.10.20</time></div>
+              <h4><a href="https://github.com/ELSAPHABA/Auto-Axe" target="_blank" rel="noopener noreferrer">Auto-Axe</a> <span class="status progress" lang="en">In Progress</span></h4>
+              <div class="date"><time datetime="2026-10">2026.10</time></div>
               <div class="overview">
                 <p>NH투자증권 나무 OpenAPI 기반 매매 전략 자동화 시스템</p>
                 <ul>
@@ -572,8 +576,8 @@
               <a href="https://github.com/ELSAPHABA/Auto-Axe/blob/main/README.md" target="_blank" rel="noopener noreferrer" class="readme" aria-label="Auto-Axe README"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>README<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
             </article>
             <article class="project" data-short="KnowY">
-              <h4><a href="https://github.com/ELSAPHABA/KnowY" target="_blank" rel="noopener noreferrer">KnowY</a> <span class="private" title="비공개 저장소"><svg class="icon" aria-hidden="true"><use href="#lock"/></svg>비공개</span></h4>
-              <div class="date"><time datetime="2026-08-15">2026.08.15</time></div>
+              <h4><a href="https://github.com/ELSAPHABA/KnowY" target="_blank" rel="noopener noreferrer">KnowY</a> <span class="private" title="비공개 저장소"><svg class="icon" aria-hidden="true"><use href="#lock"/></svg>비공개</span> <span class="status operation" lang="en">In Operation</span></h4>
+              <div class="date"><time datetime="2026-08">2026.08</time></div>
               <div class="overview">
                 <!-- KnowY 소개 작성 공간 -->
               </div>
@@ -581,8 +585,8 @@
               <a href="https://github.com/ELSAPHABA/KnowY/blob/main/README.md" target="_blank" rel="noopener noreferrer" class="readme" aria-label="KnowY README (비공개)"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>README<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
             </article>
             <article class="project" data-short="DockVue">
-              <h4><a href="https://github.com/ELSAPHABA/DocVue" target="_blank" rel="noopener noreferrer">DockVue</a> <span class="progress" lang="en">In Progress</span></h4>
-              <div class="date"><time datetime="2026-11-21">2026.11.21</time></div>
+              <h4><a href="https://github.com/ELSAPHABA/DocVue" target="_blank" rel="noopener noreferrer">DockVue</a> <span class="status progress" lang="en">In Progress</span></h4>
+              <div class="date"><time datetime="2026-11">2026.11</time></div>
               <div class="overview">
                 <p>강의 영상의 각 구간에 개발 실습 환경을 연결하는 플랫폼</p>
                 <ul>
@@ -601,8 +605,8 @@
           <div class="group-head"><h3>Scraping Projects</h3><small>Powered by BeautifulSoup, <a href="https://github.com/D4Vinci/Scrapling" target="_blank" rel="noopener noreferrer">Scrapling</a></small></div>
           <div class="project-list">
             <article class="project" data-short="DCinside">
-              <h4><a href="https://github.com/ELSAPHABA/DCinside-Scraper" target="_blank" rel="noopener noreferrer">DCinside</a></h4>
-              <div class="date"><time datetime="2026-06-20">2026.06.20</time></div>
+              <h4><a href="https://github.com/ELSAPHABA/DCinside-Scraper" target="_blank" rel="noopener noreferrer">DCinside</a> <span class="status operation" lang="en">In Operation</span></h4>
+              <div class="date"><time datetime="2026-06">2026.06</time></div>
               <div class="overview">
                 <p>디시인사이드 갤러리 게시글·댓글 수집기</p>
                 <ul>
@@ -616,8 +620,8 @@
               <a href="https://github.com/ELSAPHABA/DCinside-Scraper/blob/main/README.md" target="_blank" rel="noopener noreferrer" class="readme" aria-label="DCinside README"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>README<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
             </article>
             <article class="project" data-short="FMKorea">
-              <h4><a href="https://github.com/ELSAPHABA/FMKorea-Scraper-Scrapling" target="_blank" rel="noopener noreferrer">FMKorea</a></h4>
-              <div class="date"><time datetime="2026-09-03">2026.09.03</time></div>
+              <h4><a href="https://github.com/ELSAPHABA/FMKorea-Scraper-Scrapling" target="_blank" rel="noopener noreferrer">FMKorea</a> <span class="status operation" lang="en">In Operation</span></h4>
+              <div class="date"><time datetime="2026-09">2026.09</time></div>
               <div class="overview">
                 <p>에펨코리아 게시글·댓글 수집기</p>
                 <ul>
@@ -631,8 +635,8 @@
               <a href="https://github.com/ELSAPHABA/FMKorea-Scraper-Scrapling/blob/main/README.md" target="_blank" rel="noopener noreferrer" class="readme" aria-label="FMKorea README"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>README<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
             </article>
             <article class="project" data-short="11mazon">
-              <h4><a href="https://github.com/ELSAPHABA/11mazon_CherryPicker_Telegram_Bot" target="_blank" rel="noopener noreferrer">11mazon</a></h4>
-              <div class="date"><time datetime="2025-06">2025.6</time> ~ <time datetime="2026-06">2026.6</time></div>
+              <h4><a href="https://github.com/ELSAPHABA/11mazon_CherryPicker_Telegram_Bot" target="_blank" rel="noopener noreferrer">11mazon</a> <span class="status archived" lang="en">Archived</span></h4>
+              <div class="date"><time datetime="2025-06">2025.06</time>~<time datetime="2026-06">2026.06</time></div>
               <div class="overview">
                 <p>11번가 아마존에서 낱개 구매가 가능한 상품 탐색</p>
                 <ul>
@@ -646,8 +650,8 @@
               <a href="https://github.com/ELSAPHABA/11mazon_CherryPicker_Telegram_Bot/blob/main/README.md" target="_blank" rel="noopener noreferrer" class="readme" aria-label="11mazon README"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>README<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
             </article>
             <article class="project" data-short="X">
-              <h4><a href="https://github.com/ELSAPHABA/X-Markdown-Scraper" target="_blank" rel="noopener noreferrer">X</a> <span class="private" title="비공개 저장소"><svg class="icon" aria-hidden="true"><use href="#lock"/></svg>비공개</span></h4>
-              <div class="date"><time datetime="2026-09-10">2026.09.10</time></div>
+              <h4><a href="https://github.com/ELSAPHABA/X-Markdown-Scraper" target="_blank" rel="noopener noreferrer">X</a> <span class="private" title="비공개 저장소"><svg class="icon" aria-hidden="true"><use href="#lock"/></svg>비공개</span> <span class="status operation" lang="en">In Operation</span></h4>
+              <div class="date"><time datetime="2026-09">2026.09</time></div>
               <div class="overview">
                 <p>X(트위터) 게시글을 Markdown 문서로 보관하는 프로젝트</p>
                 <ul>
@@ -661,8 +665,8 @@
               <a href="https://github.com/ELSAPHABA/X-Markdown-Scraper/blob/main/README.md" target="_blank" rel="noopener noreferrer" class="readme" aria-label="X README (비공개)"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>README<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
             </article>
             <article class="project" data-short="Daangn">
-              <h4><a href="https://github.com/ELSAPHABA/Daangn_Donate_Hunter" target="_blank" rel="noopener noreferrer">Daangn</a></h4>
-              <div class="date"><time datetime="2026-04-05">2026.04.05</time></div>
+              <h4><a href="https://github.com/ELSAPHABA/Daangn_Donate_Hunter" target="_blank" rel="noopener noreferrer">Daangn</a> <span class="status operation" lang="en">In Operation</span></h4>
+              <div class="date"><time datetime="2026-04">2026.04</time></div>
               <div class="overview">
                 <p>당근 동네별 나눔 상품 수집기</p>
                 <ul>
@@ -676,8 +680,8 @@
               <a href="https://github.com/ELSAPHABA/Daangn_Donate_Hunter/blob/main/README.md" target="_blank" rel="noopener noreferrer" class="readme" aria-label="Daangn README"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>README<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
             </article>
             <article class="project" data-short="5ch">
-              <h4><a href="https://github.com/ELSAPHABA/5ch-Scraper" target="_blank" rel="noopener noreferrer">5ch</a></h4>
-              <div class="date"><time datetime="2026-12-17">2026.12.17</time></div>
+              <h4><a href="https://github.com/ELSAPHABA/5ch-Scraper" target="_blank" rel="noopener noreferrer">5ch</a> <span class="status operation" lang="en">In Operation</span></h4>
+              <div class="date"><time datetime="2026-12">2026.12</time></div>
               <div class="overview">
                 <p>일본 커뮤니티 5ch의 스레드·댓글 수집기</p>
                 <ul>
@@ -691,8 +695,8 @@
               <a href="https://github.com/ELSAPHABA/5ch-Scraper/blob/main/README.md" target="_blank" rel="noopener noreferrer" class="readme" aria-label="5ch README"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>README<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
             </article>
             <article class="project" data-short="YahooJPNews">
-              <h4><a href="https://github.com/ELSAPHABA/YahooJPNews-Scraper" target="_blank" rel="noopener noreferrer">YahooJPNews</a></h4>
-              <div class="date"><time datetime="2026-12-17">2026.12.17</time></div>
+              <h4><a href="https://github.com/ELSAPHABA/YahooJPNews-Scraper" target="_blank" rel="noopener noreferrer">YahooJPNews</a> <span class="status operation" lang="en">In Operation</span></h4>
+              <div class="date"><time datetime="2026-12">2026.12</time></div>
               <div class="overview">
                 <p>야후 재팬 뉴스의 공개 기사와 독자 반응 수집기</p>
                 <ul>
@@ -711,8 +715,8 @@
           <div class="group-head"><h3>Mini Projects</h3></div>
           <div class="project-list">
             <article class="project" data-short="Daangn Donate Hunter">
-              <h4><a href="https://github.com/ELSAPHABA/Daangn_Donate_Hunter" target="_blank" rel="noopener noreferrer">Daangn Donate Hunter</a></h4>
-              <div class="date"><time datetime="2026-04-05">2026.04.05</time></div>
+              <h4><a href="https://github.com/ELSAPHABA/Daangn_Donate_Hunter" target="_blank" rel="noopener noreferrer">Daangn Donate Hunter</a> <span class="status operation" lang="en">In Operation</span></h4>
+              <div class="date"><time datetime="2026-04">2026.04</time></div>
               <div class="overview">
                 <p>관심 있는 물건의 당근 나눔 소식을 전하는 텔레그램 봇</p>
                 <ul>
@@ -726,8 +730,8 @@
               <a href="https://github.com/ELSAPHABA/Daangn_Donate_Hunter/blob/main/README.md" target="_blank" rel="noopener noreferrer" class="readme" aria-label="Daangn Donate Hunter README"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>README<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
             </article>
             <article class="project" data-short="NewPost Notification Bot">
-              <h4><a href="https://github.com/ELSAPHABA/NewPost_Telegram_Notification_Bot" target="_blank" rel="noopener noreferrer">NewPost Notification Bot</a></h4>
-              <div class="date"><time datetime="2025-06-29">2025.06.29</time></div>
+              <h4><a href="https://github.com/ELSAPHABA/NewPost_Telegram_Notification_Bot" target="_blank" rel="noopener noreferrer">NewPost Notification Bot</a> <span class="status operation" lang="en">In Operation</span></h4>
+              <div class="date"><time datetime="2025-06">2025.06</time></div>
               <div class="overview">
                 <p>여러 사이트의 새 글과 가격 변화를 알리는 텔레그램 봇</p>
                 <ul>
@@ -741,8 +745,8 @@
               <a href="https://github.com/ELSAPHABA/NewPost_Telegram_Notification_Bot/blob/main/README.md" target="_blank" rel="noopener noreferrer" class="readme" aria-label="NewPost Notification Bot README"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>README<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
             </article>
             <article class="project" data-short="11mazon CherryPicker">
-              <h4><a href="https://github.com/ELSAPHABA/11mazon_CherryPicker_Telegram_Bot" target="_blank" rel="noopener noreferrer">11mazon_CherryPicker_Telegram_Bot</a></h4>
-              <div class="date"><time datetime="2025-06">2025.6</time> ~ <time datetime="2026-06">2026.6</time></div>
+              <h4><a href="https://github.com/ELSAPHABA/11mazon_CherryPicker_Telegram_Bot" target="_blank" rel="noopener noreferrer">11mazon_CherryPicker_Telegram_Bot</a> <span class="status archived" lang="en">Archived</span></h4>
+              <div class="date"><time datetime="2025-06">2025.06</time>~<time datetime="2026-06">2026.06</time></div>
               <div class="overview">
                 <p>할인 쿠폰 사용 조건에 맞는 11마존 상품 알림 봇</p>
                 <ul>
@@ -756,8 +760,8 @@
               <a href="https://github.com/ELSAPHABA/11mazon_CherryPicker_Telegram_Bot/blob/main/README.md" target="_blank" rel="noopener noreferrer" class="readme" aria-label="11mazon_CherryPicker_Telegram_Bot README"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>README<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
             </article>
             <article class="project" data-short="Dual_FindMy_ESP32">
-              <h4><a href="https://github.com/ELSAPHABA/Dual_FindMy_ESP32" target="_blank" rel="noopener noreferrer">Dual_FindMy_ESP32</a> <span class="progress" lang="en">In Progress</span></h4>
-              <div class="date"><time datetime="2025-08-29">2025.08.29</time></div>
+              <h4><a href="https://github.com/ELSAPHABA/Dual_FindMy_ESP32" target="_blank" rel="noopener noreferrer">Dual_FindMy_ESP32</a> <span class="status progress" lang="en">In Progress</span></h4>
+              <div class="date"><time datetime="2025-08">2025.08</time></div>
               <div class="overview">
                 <p>ESP32 한 대로 두 가지 기기 찾기 방식을 실험하는 펌웨어</p>
                 <ul>
@@ -771,8 +775,8 @@
               <a href="https://github.com/ELSAPHABA/Dual_FindMy_ESP32/blob/main/README.md" target="_blank" rel="noopener noreferrer" class="readme" aria-label="Dual_FindMy_ESP32 README"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>README<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
             </article>
             <article class="project" data-short="AdGuard Waker">
-              <h4><a href="https://github.com/ELSAPHABA/AdGuard-Waker" target="_blank" rel="noopener noreferrer">AdGuard Waker</a></h4>
-              <div class="date"><time datetime="2026-11-16">2026.11.16</time></div>
+              <h4><a href="https://github.com/ELSAPHABA/AdGuard-Waker" target="_blank" rel="noopener noreferrer">AdGuard Waker</a> <span class="status operation" lang="en">In Operation</span></h4>
+              <div class="date"><time datetime="2026-11">2026.11</time></div>
               <div class="overview">
                 <p>잠시 꺼 둔 AdGuard 보호 기능을 다시 켜는 Android 앱</p>
                 <ul>
@@ -870,7 +874,7 @@
       const label = node => node.textContent.trim();
       const link = card => ({
         name:card.dataset.short, url:card.querySelector('h4 a').href,
-        private:!!card.querySelector('.private'), active:!!card.querySelector('.progress')
+        private:!!card.querySelector('.private'), status:label(card.querySelector('.status'))
       });
       return {
         name:label($('h1')),role:label($('.role')),github:$('.github').href,
@@ -981,6 +985,11 @@
         write(detail,174,462+23*i,10.5);
       });
       heading('Projects',522);
+      const states = {
+        'In Operation': { color:'.07 .41 .25', mark:'' },
+        'In Progress': { color:blue, mark:' +' },
+        'Archived': { color:gray, mark:' -' }
+      };
       data.groups.forEach(([title,projects],i) => {
         const y = 553+i*42;
         write(title,42,y,10,gray,true);
@@ -991,11 +1000,16 @@
         let x = 174, top = y;
         projects.forEach((project,j) => {
           if ((i===1 && j===4) || (i===2 && (j===2 || j===4))) { x=174; top+=18; }
-          const marker = project.private ? ' *' : project.active ? ' +' : '';
-          x+=write(project.name+marker,x,top,10,blue,true,project.url)+18;
+          const {color,mark} = states[project.status];
+          const suffix = mark + (project.private ? ' *' : '');
+          x+=write(project.name+suffix,x,top,10,color,true,project.url)+18;
         });
       });
-      write('* 비공개 저장소      + In Progress',174,703,9,gray);
+      let legendX = 174;
+      for (const [status,{color,mark}] of Object.entries(states)) {
+        legendX+=write((mark.trim()+' '+status).trim(),legendX,703,9,color,true)+18;
+      }
+      write('* 비공개 저장소',legendX,703,9,gray);
       heading('Interests',741);
       write(data.interests.join('     /     '),42,775,11);
       write('01   /   01',514,804,8,gray);
