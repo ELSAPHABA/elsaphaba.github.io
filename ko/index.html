@@ -596,12 +596,14 @@
               <h4><a href="https://github.com/ELSAPHABA/DocVue" target="_blank" rel="noopener noreferrer">DockVue</a> <span class="status progress" lang="en">In Progress</span></h4>
               <div class="date"><time datetime="2026-11">2026.11</time></div>
               <div class="overview">
-                <p>강의 영상의 각 구간에 개발 실습 환경을 연결하는 플랫폼</p>
+                <p>강의의 원하는 구간부터 실습을 시작할 수 있는 개발자 교육 플랫폼</p>
                 <ul>
-                  <li>강사가 타임라인을 나누고 구간별 실습 시작점 지정</li>
-                  <li>대용량 영상의 업로드 재개 및 HLS 변환 지원</li>
-                  <li>학습자가 선택한 구간으로 이동하거나 마지막 시청 지점부터 이어보기</li>
-                  <li>구간별 Docker 환경과 AI 실습 지침을 함께 제공하도록 설계</li>
+                  <li>강의 영상의 S3 분할 업로드 및 FFmpeg 기반 다중 화질 HLS 변환</li>
+                  <li>강의 타임라인에서 구간별 학습 목표와 실습 완료 기준 설정</li>
+                  <li>구간별 실습 패키지에 Docker 이미지 버전과 DB 초기 데이터 고정</li>
+                  <li>강의 발행 전 새 Docker Compose 환경에서 실습 재현성 자동 검증</li>
+                  <li>학습자 PC에서 선택한 구간의 환경 복원 및 실습 결과 자동 검사</li>
+                  <li>구간별 컨테이너 실습 환경과 학습용 AI 하네스 함께 제공</li>
                 </ul>
               </div>
               <ul class="stack" aria-label="기술 스택"><li>Java</li><li>Spring</li><li>Angular</li><li>Vue</li><li>Docker</li><li>FFmpeg</li></ul>
