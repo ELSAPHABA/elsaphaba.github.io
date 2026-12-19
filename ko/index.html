@@ -547,12 +547,14 @@
               <h4><a href="https://github.com/ELSAPHABA/DocSuri" target="_blank" rel="noopener noreferrer">DocSuri</a> <span class="team">Team Project</span> <span class="status archived" lang="en">Archived</span></h4>
               <div class="date"><time datetime="2026-06">2026.06</time>~<time datetime="2026-07">2026.07</time></div>
               <div class="overview">
-                <p>AI·머신러닝 연구자를 위한 arXiv 논문 검색 서비스</p>
+                <p>대학생·대학원생과 AI·ML 연구자를 위한 AWS 기반 논문 탐색 플랫폼</p>
                 <ul>
-                  <li>키워드 일치도와 의미 유사도를 결합한 관련 논문 탐색</li>
-                  <li>비동기 워커로 공개 이용 조건 확인 및 원문 저장</li>
-                  <li>논문을 구간별로 나눠 임베딩한 뒤 OpenSearch에 색인</li>
-                  <li>한국어 요약과 번역을 원문 근거와 대조할 수 있도록 설계</li>
+                  <li>논문 요약·번역, 인용 관계 시각화, 선행 연구 분석 및 아이디어 독창성 검토</li>
+                  <li>BM25·벡터 검색 결과를 RRF로 결합하고 Cross-Encoder로 재순위화</li>
+                  <li>2개 가용 영역에 ECS Fargate 기반 API 배포 및 태스크 2~6개 자동 확장</li>
+                  <li>EventBridge·SQS로 논문 수집 자동화 및 장문 요약·번역 비동기 처리</li>
+                  <li>수집 워커의 병렬 처리 제한과 큐 분리로 DLQ 적체 해소(24건 → 0건)</li>
+                  <li>월 예산($1,600) 80% 소진 시 재순위화 중지, 95% 소진 시 키워드 검색 전환</li>
                 </ul>
               </div>
               <ul class="stack" aria-label="기술 스택"><li>AWS CDK</li><li>FastAPI</li><li>Next.js</li><li>OpenSearch</li><li>Bedrock</li></ul>
