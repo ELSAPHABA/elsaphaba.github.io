@@ -646,7 +646,7 @@
                   <li>갤러리별 및 통합 검색 키워드 검색 지원</li>
                   <li>통합 검색으로 찾은 각 갤러리에서 같은 키워드로 심층 검색</li>
                   <li>날짜·글번호 범위별 게시글 수집과 실시간 새 글 수집</li>
-                  <li>본문의 미디어 배치 순서와 댓글·답글 관계를 보존해 저장</li>
+                  <li>본문의 미디어 배치 순서와 댓글·답글 관계를 JSONL로 저장</li>
                   <li>체크포인트 기반 작업 재개 및 파싱 실패 게시글 선별 재처리</li>
                 </ul>
               </div>
@@ -662,7 +662,7 @@
                   <li>게시판별 키워드 검색과 통합·심층 검색 지원</li>
                   <li>날짜·글번호 범위별 수집과 실시간 새 글 추적</li>
                   <li>HTTP 요청 차단 시 Scrapling 브라우저로 자동 재시도</li>
-                  <li>중복 게시글 제거 후 본문과 댓글을 JSONL로 저장</li>
+                  <li>본문의 미디어 배치 순서와 댓글·답글 관계를 JSONL로 저장</li>
                   <li>체크포인트 기반 작업 재개 및 파싱 실패 게시글 선별 재처리</li>
                 </ul>
               </div>
@@ -688,11 +688,11 @@
               <h4><a href="https://github.com/ELSAPHABA/X-Markdown-Scraper" target="_blank" rel="noopener noreferrer">X</a> <span class="private" title="비공개 저장소"><svg class="icon" aria-hidden="true"><use href="#lock"/></svg>비공개</span> <span class="status running" lang="en">Running</span></h4>
               <div class="date"><time datetime="2026-09">2026.09</time></div>
               <div class="overview">
-                <p>X(트위터) 게시글을 Markdown 문서로 보관하는 프로젝트</p>
+                <p>X(트위터) 게시글을 Markdown 문서로 스크래핑</p>
                 <ul>
                   <li>Scrapling을 이용한 게시글 본문 수집</li>
+                  <li>리트윗, 댓글, 이미지, 동영상 관계 저장</li>
                   <li>수집한 텍스트를 Markdown 문서로 변환</li>
-                  <li>브라우저 없이도 읽을 수 있는 파일로 저장</li>
                   <li>기존 노트와 함께 게시글을 검색하고 정리하는 용도</li>
                 </ul>
               </div>
