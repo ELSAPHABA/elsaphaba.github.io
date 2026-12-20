@@ -726,10 +726,11 @@
               <div class="overview">
                 <p>당근 동네별 나눔 상품 수집기</p>
                 <ul>
-                  <li>동네 이름과 고유 번호를 수집해 검색 목록으로 관리</li>
-                  <li>등록한 동네와 키워드를 조합해 새 나눔 게시글 탐색</li>
-                  <li>상품 제목에 제외 키워드가 포함된 게시글 필터링</li>
-                  <li>여러 동네에 노출된 동일 상품을 URL 기준으로 식별</li>
+                  <li>동네 이름-번호 코드 수집 및 DB 저장</li>
+                  <li>동네 & 키워드 조합 나눔상품 모니터링</li>
+                  <li>상품 제목 제외 키워드 필터링</li>
+                  <li>여러 동네 노출 동일 상품 URL 기준 중복알림 방지</li>
+                  <li>job별 비동기식 병렬 처리를 통한 misfire 방지</li>
                 </ul>
               </div>
               <ul class="stack" aria-label="기술 스택"><li>Python</li><li>BeautifulSoup</li><li>Requests</li><li>JSON</li></ul>
