@@ -285,15 +285,20 @@
     .record .date { margin-top:1mm; font-size:8pt; display:block }
     .split { display:grid; grid-template-columns:44% 1fr; gap:3% }
     .language-certs { margin:1mm 0 0; font-size:8pt }
-    .filters:not([hidden]),.overview,.stack,.readme,.project-actions,.server-image,.interest-list p,.project h4 span,.group-head small { display:none }
-    .project-group,.project-group[hidden] { display:grid; margin:0!important }
-    .group-head { margin:0 }
-    .project-list,.interest-list { display:flex; flex-wrap:wrap }
-    .project { padding:0; border:none; box-shadow:none }
-    .project h4 { font-size:9pt; color:var(--blue); letter-spacing:0 }
-    .project .date { display:none }
-    .interest-list { gap:8mm }
-    .interest-list .icon { display:none }
+    .print-portfolio[hidden] { display:block!important; color:var(--blue) }
+    .filters,.filters:not([hidden]),.readme,.project-actions,.server-image { display:none }
+    .details { display:flex; flex-direction:column }
+    #projects { order:1; break-before:page; break-inside:auto }
+    .project-group,.project-group[hidden],.project-list { display:block!important; margin:0!important }
+    .group-head { margin:2mm 0; break-after:avoid }
+    .project { display:block; padding:3mm 0; border:0; border-top:1px solid var(--edge); box-shadow:none; break-inside:avoid }
+    .project h4 { font-size:12pt; color:var(--blue); letter-spacing:0 }
+    .project .date,.project .overview,.project .overview p,.interest-list p { font-size:9pt; line-height:1.35; margin:1mm 0 }
+    .project .overview { min-height:0; padding:1mm 0 }
+    .overview li+li { margin:0 }
+    .stack { padding:0; border:none }
+    .stack li { font-size:8pt; padding:0 2mm 0 0 }
+    .interest-list { grid-template-columns:1fr 1fr; gap:2mm }
   </style>
 </head>
 <body>
@@ -367,6 +372,7 @@
             <a class="btn github" href="https://github.com/ELSAPHABA" target="_blank" rel="noopener noreferrer">
               <svg class="icon"><use href="#gh"/></svg>GitHub<svg class="icon"><use href="#arrow"/></svg>
             </a>
+            <a class="print-portfolio" hidden href="https://elsaphaba.github.io/jp/">elsaphaba.github.io/jp/</a>
             <button class="btn download" id="pdf"><svg class="icon"><use href="#save"/></svg>PDFをダウンロード</button>
           </div>
         </div>
@@ -947,189 +953,8 @@
     });
     filters.hidden = false;
 
-    // Keep the A4 output and the on-screen content in sync.
-    function readResume() {
-      const label = node => node.textContent.trim();
-      const link = card => ({
-        name:card.dataset.short, url:card.querySelector('h4 a').href,
-        private:!!card.querySelector('.private'), status:label(card.querySelector('.status'))
-      });
-      return {
-        alias:label($('.identity h2')),name:label($('.identity h3')),role:label($('.role')),github:$('.github').href,
-        contact:all('.contact div').map(row => [label(row.firstElementChild),label(row.lastElementChild),row.querySelector('a')?.href]),
-        skills:all('.skills > div').map(row => [label(row.firstElementChild),Array.from(row.querySelectorAll('span'),label)]),
-        records:all('.record').map(row => [label(row.querySelector('h3')), label(row.querySelector('p')), row.querySelector('.date')?.textContent]),
-        groups:all('.project-group').map(group => [label(group.querySelector('h3')),Array.from(group.querySelectorAll('article'),link)]),
-        languages:label($('.language-certs')),
-        interests:all('.interest-list h3').map(label)
-      };
-    }
-    // A small, offline PDF writer. Standard Latin fonts and a ToUnicode map
-    // keep names and links searchable, including on readers without local fonts.
-    function resumePDF(data) {
-      const objects = ['','']; // Reserve catalog and page tree.
-      const add = body => objects.push(body) + ' 0 R';
-      const stream = body => add('<< /Length '+body.length+' >>\nstream\n'+body+'\nendstream');
-      const hex = (num,len=2) => num.toString(16).padStart(len,'0');
-      const literal = s => '('+s.replace(/[()\\]/g,'\\$&')+')';
-      const glyphs = new Map();
-      const canvas = document.createElement('canvas');
-      canvas.width = canvas.height = 160;
-      const ctx = canvas.getContext('2d',{willReadFrequently:true});
-
-      // Store only used Unicode glyphs, as 1-bit masks at 128 pixels/em.
-      function encodeGlyph(char) {
-        if (glyphs.has(char)) return glyphs.get(char).id;
-        const id = hex(glyphs.size+1);
-        ctx.clearRect(0,0,160,160);
-        ctx.font = '500 128px "Hiragino Sans","Yu Gothic","Meiryo","Noto Sans CJK JP",sans-serif';
-        ctx.fillText(char,16,128);
-        const pixels = ctx.getImageData(0,0,160,160).data;
-        let bits = '';
-        for (let i=3; i<pixels.length; i+=32) {
-          let byte = 0;
-          for (let j=0; j<8; j++) byte = (byte<<1) | (pixels[i+4*j]>=128 ? 1 : 0);
-          bits += hex(byte);
-        }
-        const ref = stream('1000 0 -125 -250 1125 1000 d1\nq 1250 0 0 1250 -125 -250 cm\n'+
-          'BI /W 160 /H 160 /IM true /BPC 1 /D [1 0] /F /AHx ID\n'+bits+'>\nEI\nQ');
-        glyphs.set(char,{id,ref,unicode:hex(char.charCodeAt(0),4)});
-        return id;
-      }
-      function unicodeFont() {
-        const chars = [...glyphs.values()];
-        const map = stream('/CIDInit /ProcSet findresource begin\n12 dict begin\nbegincmap\n'+
-          '/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def\n'+
-          '/CMapName /Unicode-UCS def\n/CMapType 2 def\n1 begincodespacerange\n<00> <ff>\nendcodespacerange\n'+
-          chars.length+' beginbfchar\n'+chars.map(g=>'<'+g.id+'> <'+g.unicode+'>').join('\n')+
-          '\nendbfchar\nendcmap\nCMapName currentdict /CMap defineresource pop\nend end');
-        return add('<< /Type /Font /Subtype /Type3 /FontBBox [-125 -250 1125 1000] /FontMatrix [.001 0 0 .001 0 0] '+
-          '/CharProcs << '+chars.map(g=>'/g'+g.id+' '+g.ref).join(' ')+' >> /Encoding << /Type /Encoding /Differences [1 '+
-          chars.map(g=>'/g'+g.id).join(' ')+'] >> /FirstChar 1 /LastChar '+chars.length+
-          ' /Widths ['+chars.map(()=>1000).join(' ')+'] /Resources << >> /ToUnicode '+map+' >>');
-      }
-      const ink = '.06 .12 .22', gray = '.28 .35 .45', blue = '.09 .32 .78';
-      const ops = [], annotations = [];
-      function write(value,x,y,size=10,color=ink,bold=false,url) {
-        const text = value.replace(/[–—]/g,'-').replace(/·/g,'/');
-        const parts = text.match(/[ -~]+|[^ -~]+/g);
-        let width = 0;
-        ops.push('BT '+color+' rg '+x+' '+(842-y)+' Td');
-        for (const part of parts) {
-          if (part.charCodeAt(0) > 126) {
-            ops.push('/K '+size+' Tf <'+Array.from(part,encodeGlyph).join('')+'> Tj');
-            width += part.length*size;
-          } else {
-            ctx.font = (bold?'bold ':'')+'100px Arial,sans-serif';
-            width += ctx.measureText(part).width*size/100;
-            ops.push((bold?'/B ':'/R ')+size+' Tf '+literal(part)+' Tj');
-          }
-        }
-        ops.push('ET');
-        if (url) {
-          const box = [x-1,839-y,x+Math.ceil(width)+2,842-y+size].join(' ');
-          annotations.push(add('<< /Type /Annot /Subtype /Link /Rect ['+box+'] /Border [0 0 0] /A << /S /URI /URI '+literal(url)+' >> >>'));
-        }
-        return width;
-      }
-      function heading(title,y) {
-        write(title,42,y,15,ink,true);
-        ops.push('.8 .85 .92 RG .65 w 42 '+(833-y)+' m 553 '+(833-y)+' l S');
-      }
-      ops.push(blue+' rg 42 802 32 3 re f');
-      write(data.role.toUpperCase(),42,62,10,blue,true);
-      write(data.alias,42,91,24,ink,true);
-      write(data.name,42,110,12,gray,true);
-      write(data.github.replace('https://',''),42,130,11,blue,true,data.github);
-      data.contact.forEach(([label,value,url],i) => {
-        write(label,346,61+i*21,9.5,gray);
-        write(value,412,61+i*21,10,ink,false,url);
-      });
-      heading('スキル',158);
-      data.skills.forEach(([category,names],i) => {
-        const y = 188+i*19+(i>3 ? 16 : 0);
-        write(category,42,y,category.length > 12 ? 8.5 : 10,gray,true);
-        if (i === 3) {
-          write(names[0],174,y,9.7);
-          write(names.slice(1).join('   /   '),174,y+16,9.7);
-        } else write(names.join('   /   '),174,y,9.7);
-      });
-      heading('資格',352);
-      write(data.records[0][0],42,382,10.5,gray,true);
-      write(data.records[0][1],174,382,10.5);
-      write(data.languages,42,399,8.5,gray);
-      heading('学歴・研修',432);
-      data.records.slice(1).forEach(([name,detail,period],i) => {
-        const y = 457+29*i;
-        write(name,42,y,9.6,ink,true);
-        write(period,42,y+12,8.5,gray);
-        write(detail,174,y,10);
-      });
-      heading('プロジェクト',522);
-      const states = {
-        '稼働中': { color:'.07 .41 .25', mark:'' },
-        '開発中': { color:blue, mark:' +' },
-        'アーカイブ済み': { color:gray, mark:' -' }
-      };
-      data.groups.forEach(([title,projects],i) => {
-        const y = 553+i*42;
-        write(title,42,y,10,gray,true);
-        if (i===1) {
-          write('BeautifulSoup /',42,y+16,8.5,gray);
-          write('Scrapling',103,y+16,8.5,blue,false,$('.group-head small a').href);
-        }
-        let x = 174, top = y;
-        projects.forEach((project,j) => {
-          if ((i===1 && j===4) || (i===2 && (j===2 || j===4))) { x=174; top+=18; }
-          const {color,mark} = states[project.status];
-          const suffix = mark + (project.private ? ' *' : '');
-          x+=write(project.name+suffix,x,top,10,color,true,project.url)+18;
-        });
-      });
-      let legendX = 174;
-      for (const [status,{color,mark}] of Object.entries(states)) {
-        legendX+=write((mark.trim()+' '+status).trim(),legendX,703,9,color,true)+18;
-      }
-      write('* 非公開リポジトリ',legendX,703,9,gray);
-      heading('関心分野',741);
-      write(data.interests.join('   /   '),42,775,10);
-      write('01   /   01',514,804,8,gray);
-
-      const regular = add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>');
-      const bold = add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>');
-      const fonts = '/R '+regular+' /B '+bold+(glyphs.size ? ' /K '+unicodeFont() : '');
-      const content = stream(ops.join('\n'));
-      const page = add('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << '+fonts+
-        ' >> >> /Contents '+content+' /Annots ['+annotations.join(' ')+'] >>');
-      objects[0] = '<< /Type /Catalog /Pages 2 0 R >>';
-      objects[1] = '<< /Type /Pages /Count 1 /Kids ['+page+'] >>';
-      let pdf = '%PDF-1.4\n';
-      const offsets = ['0000000000 65535 f '];
-      objects.forEach((obj,i) => {
-        offsets.push(String(pdf.length).padStart(10,'0')+' 00000 n ');
-        pdf+=(i+1)+' 0 obj\n'+obj+'\nendobj\n';
-      });
-      const xref = pdf.length;
-      pdf+='xref\n0 '+offsets.length+'\n'+offsets.join('\n')+'\ntrailer\n<< /Size '+offsets.length+
-        ' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF\n';
-      return new Blob([pdf], {type:'application/pdf'});
-    }
-    $('#pdf').addEventListener('click', () => {
-      try {
-        const data = readResume();
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(resumePDF(data));
-        a.download = data.name.replace(/ /g,"_")+'_ポートフォリオ.pdf';
-        document.body.append(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(a.href),60000);
-      } catch (error) {
-        console.error(error);
-        window.print();
-      }
-    });
   </script>
+  <script src="../resume.js"></script>
   <dialog id="preview" aria-labelledby="preview-title">
     <div class="preview-bar">
       <h2 id="preview-title"></h2>
